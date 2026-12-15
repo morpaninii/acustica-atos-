@@ -1,0 +1,1340 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Acústica Atos | Gestão</title>
+
+<style>
+:root {
+  --orange: #f07824;
+  --black: #171717;
+  --panel: #222222;
+  --background: #f4f4f4;
+  --white: #ffffff;
+  --gray: #888888;
+  --green: #16875b;
+  --red: #d74747;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: #222;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.hidden { display: none !important; }
+
+/* LOGIN */
+
+#loginScreen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: var(--black);
+  padding: 20px;
+}
+
+.login-card {
+  background: #242424;
+  padding: 40px;
+  width: 100%;
+  max-width: 410px;
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 15px 50px #0008;
+}
+
+.logo {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.logo-mark {
+  background: var(--orange);
+  color: var(--black);
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  margin: 0 auto 12px;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.logo h1 {
+  color: var(--orange);
+  font-size: 26px;
+  letter-spacing: 2px;
+}
+
+.logo p {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 7px;
+}
+
+.login-card label {
+  display: block;
+  margin: 16px 0 7px;
+  font-size: 13px;
+  color: #ddd;
+}
+
+.login-card input {
+  width: 100%;
+  padding: 13px;
+  background: #333;
+  border: 1px solid #444;
+  color: white;
+  border-radius: 7px;
+}
+
+.primary-btn {
+  background: var(--orange);
+  color: #171717;
+  border: none;
+  border-radius: 7px;
+  padding: 13px 18px;
+  font-weight: bold;
+}
+
+.login-card .primary-btn {
+  width: 100%;
+  margin-top: 23px;
+}
+
+#loginMessage {
+  color: #ff9b80;
+  font-size: 13px;
+  margin-top: 15px;
+  line-height: 1.5;
+}
+
+/* LAYOUT */
+
+#app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: var(--black);
+  color: white;
+  padding: 25px 15px;
+  flex-shrink: 0;
+}
+
+.sidebar-logo {
+  padding: 5px 12px 28px;
+}
+
+.sidebar-logo h2 {
+  color: var(--orange);
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.sidebar-logo p {
+  font-size: 10px;
+  color: #999;
+  margin-top: 5px;
+}
+
+.menu-label {
+  font-size: 10px;
+  color: #777;
+  padding: 15px 12px 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.nav-btn {
+  display: block;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #bbb;
+  padding: 12px;
+  border-radius: 7px;
+  margin: 3px 0;
+  font-size: 14px;
+}
+
+.nav-btn:hover,
+.nav-btn.active {
+  background: #34271f;
+  color: var(--orange);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+}
+
+.topbar {
+  background: white;
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+  border-bottom: 1px solid #eee;
+}
+
+.topbar span {
+  font-size: 13px;
+  color: #777;
+}
+
+.user-info {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.avatar {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #fce4d2;
+  color: #a64c13;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.content {
+  padding: 30px;
+  max-width: 1500px;
+  margin: auto;
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+.page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  flex-wrap: wrap;
+}
+
+.page-heading h1 {
+  font-size: 25px;
+}
+
+.page-heading p {
+  color: var(--gray);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* CARDS */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  border-left: 4px solid var(--orange);
+}
+
+.stat-card p {
+  color: #777;
+  font-size: 12px;
+}
+
+.stat-card h2 {
+  font-size: 25px;
+  margin-top: 13px;
+}
+
+.panel {
+  background: white;
+  padding: 23px;
+  border-radius: 10px;
+  border: 1px solid #eee;
+  margin-bottom: 20px;
+}
+
+.panel h3 {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.grid-two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+/* TABLES */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  min-width: 520px;
+}
+
+th {
+  text-align: left;
+  padding: 13px;
+  color: #777;
+  background: #f8f8f8;
+  font-weight: 600;
+}
+
+td {
+  padding: 14px 13px;
+  border-bottom: 1px solid #eee;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+}
+
+/* FORMS */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  color: #666;
+  margin-bottom: 7px;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  background: white;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+  gap: 10px;
+}
+
+.secondary-btn {
+  background: #eee;
+  border: none;
+  border-radius: 7px;
+  padding: 12px 18px;
+}
+
+.status {
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.valid { background: #e0f4e9; color: #16804e; }
+.warning { background: #fff0d5; color: #9b6500; }
+.expired { background: #ffe2e2; color: #bc3333; }
+
+.progress {
+  height: 12px;
+  background: #eee;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 8px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--orange);
+  border-radius: 20px;
+}
+
+.small-text {
+  color: #888;
+  font-size: 12px;
+}
+
+.logout {
+  color: #ff9671;
+  margin-top: 25px;
+}
+
+.alert {
+  background: #fff3e8;
+  color: #98490e;
+  border-left: 4px solid var(--orange);
+  padding: 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+@media(max-width: 900px) {
+  .sidebar { width: 190px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+  #app { display: block; }
+  .sidebar { width: 100%; padding: 12px; }
+  .sidebar-logo { padding: 8px; }
+  .sidebar nav {
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+  }
+  .menu-label { display: none; }
+  .nav-btn {
+    width: auto;
+    white-space: nowrap;
+    padding: 10px;
+  }
+  .logout { margin: 0; }
+  .topbar { padding: 0 15px; height: 58px; }
+  .content { padding: 18px 13px; }
+  .stats { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .stat-card { padding: 14px; }
+  .stat-card h2 { font-size: 19px; }
+  .grid-two, .form-grid { grid-template-columns: 1fr; }
+  .panel { padding: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<section id="loginScreen">
+  <div class="login-card">
+    <div class="logo">
+      <div class="logo-mark">A</div>
+      <h1>ACÚSTICA ATOS</h1>
+      <p>GESTÃO DE OBRAS E ORÇAMENTOS</p>
+    </div>
+
+    <form id="loginForm">
+      <label>E-mail</label>
+      <input id="email" type="email" placeholder="Seu e-mail" required>
+
+      <label>Senha</label>
+      <input id="password" type="password" placeholder="Sua senha" required>
+
+      <button class="primary-btn" type="submit">ENTRAR NO SISTEMA</button>
+    </form>
+    <div id="loginMessage"></div>
+  </div>
+</section>
+
+<!-- SISTEMA -->
+
+<div id="app" class="hidden">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>ACÚSTICA ATOS</h2>
+      <p>GESTÃO EMPRESARIAL</p>
+    </div>
+
+    <nav>
+      <div class="menu-label">Principal</div>
+      <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+      <button class="nav-btn" data-page="quotes">▤ Orçamentos</button>
+      <button class="nav-btn" data-page="works">▣ Obras</button>
+
+      <div class="menu-label">Financeiro</div>
+      <button class="nav-btn" data-page="finance">▰ Financeiro</button>
+      <button class="nav-btn" data-page="expenses">▤ Extrato de despesas</button>
+
+      <div class="menu-label">Empresa</div>
+      <button class="nav-btn" data-page="suppliers">♙ Fornecedores</button>
+      <button class="nav-btn" data-page="reports">▥ Relatórios</button>
+      <button class="nav-btn logout" id="logoutBtn">↪ Sair do sistema</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <span>Acústica Atos / Gestão</span>
+      <div class="user-info">
+        <div class="avatar">A</div>
+        <span id="userEmail">Usuário</span>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <!-- DASHBOARD -->
+      <section class="page active" id="dashboard">
+        <div class="page-heading">
+          <div>
+            <h1>Visão geral</h1>
+            <p>Bem-vindo ao painel de gestão da Acústica Atos.</p>
+          </div>
+        </div>
+
+        <div id="alerts"></div>
+
+        <div class="stats">
+          <div class="stat-card">
+            <p>Obras cadastradas</p>
+            <h2 id="totalWorks">0</h2>
+          </div>
+          <div class="stat-card">
+            <p>Orçamentos vencidos</p>
+            <h2 id="expiredQuotes">0</h2>
+          </div>
+          <div class="stat-card">
+            <p>Total de despesas</p>
+            <h2 id="totalExpenses">R$ 0,00</h2>
+          </div>
+          <div class="stat-card">
+            <p>Saldo disponível</p>
+            <h2 id="totalBalance">R$ 0,00</h2>
+          </div>
+        </div>
+
+        <div class="grid-two">
+          <div class="panel">
+            <h3>Obras e saldo disponível</h3>
+            <div id="dashboardWorks" class="empty">Nenhuma obra cadastrada.</div>
+          </div>
+          <div class="panel">
+            <h3>Últimas despesas</h3>
+            <div id="dashboardExpenses" class="empty">Nenhuma despesa lançada.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORÇAMENTOS -->
+      <section class="page" id="quotes">
+        <div class="page-heading">
+          <div>
+            <h1>Orçamentos</h1>
+            <p>Controle a validade e atualização dos seus orçamentos.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Novo orçamento</h3>
+          <form id="quoteForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Número do orçamento</label>
+                <input id="quoteNumber" required placeholder="Ex: 1025">
+              </div>
+              <div class="field">
+                <label>Cliente / Obra</label>
+                <input id="quoteClient" required placeholder="Nome do cliente">
+              </div>
+              <div class="field">
+                <label>Data de criação</label>
+                <input id="quoteDate" type="date" required>
+              </div>
+              <div class="field">
+                <label>Valor total (R$)</label>
+                <input id="quoteValue" type="number" min="0" step="0.01" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-btn">Cadastrar orçamento</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Lista de orçamentos</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Número</th>
+                  <th>Cliente</th>
+                  <th>Criação</th>
+                  <th>Validade</th>
+                  <th>Valor</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="quotesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- OBRAS -->
+      <section class="page" id="works">
+        <div class="page-heading">
+          <div>
+            <h1>Gestão de obras</h1>
+            <p>Cadastre suas obras e defina os limites financeiros.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Cadastrar nova obra</h3>
+          <form id="workForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Nome da obra</label>
+                <input id="workName" required placeholder="Ex: Obra do Renato">
+              </div>
+              <div class="field">
+                <label>Cliente</label>
+                <input id="workClient" required placeholder="Nome do cliente">
+              </div>
+              <div class="field">
+                <label>Limite financeiro (R$)</label>
+                <input id="workLimit" type="number" min="0" step="0.01" required>
+              </div>
+              <div class="field">
+                <label>Data de início</label>
+                <input id="workDate" type="date" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-btn">Cadastrar obra</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Obras cadastradas</h3>
+          <div id="worksList" class="empty">Nenhuma obra cadastrada.</div>
+        </div>
+      </section>
+
+      <!-- FINANCEIRO -->
+      <section class="page" id="finance">
+        <div class="page-heading">
+          <div>
+            <h1>Controle financeiro</h1>
+            <p>Acompanhe os limites e os saldos das obras.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Distribuição dos limites financeiros</h3>
+          <div id="financeList" class="empty">Cadastre uma obra para começar.</div>
+        </div>
+      </section>
+
+      <!-- DESPESAS -->
+      <section class="page" id="expenses">
+        <div class="page-heading">
+          <div>
+            <h1>Extrato de despesas</h1>
+            <p>Registre todas as compras e pagamentos das obras.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>Lançar nova despesa</h3>
+          <form id="expenseForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Obra</label>
+                <select id="expenseWork" required>
+                  <option value="">Selecione uma obra</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Descrição da compra</label>
+                <input id="expenseDescription" required placeholder="Ex: Compra de materiais">
+              </div>
+              <div class="field">
+                <label>Fornecedor</label>
+                <input id="expenseSupplier" placeholder="Nome do fornecedor">
+              </div>
+              <div class="field">
+                <label>Data da compra</label>
+                <input id="expenseDate" type="date" required>
+              </div>
+              <div class="field">
+                <label>Valor (R$)</label>
+                <input id="expenseValue" type="number" min="0.01" step="0.01" required>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-btn">Registrar despesa</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h3>Histórico de despesas</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Obra</th>
+                  <th>Descrição</th>
+                  <th>Fornecedor</th>
+                  <th>Valor</th>
+                </tr>
+              </thead>
+              <tbody id="expensesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- FORNECEDORES -->
+      <section class="page" id="suppliers">
+        <div class="page-heading">
+          <div>
+            <h1>Fornecedores</h1>
+            <p>Cadastro e organização dos seus fornecedores.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Novo fornecedor</h3>
+          <form id="supplierForm">
+            <div class="form-grid">
+              <div class="field">
+                <label>Nome do fornecedor</label>
+                <input id="supplierName" required>
+              </div>
+              <div class="field">
+                <label>Telefone / WhatsApp</label>
+                <input id="supplierPhone">
+              </div>
+              <div class="field">
+                <label>E-mail</label>
+                <input id="supplierEmail" type="email">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button class="primary-btn">Cadastrar fornecedor</button>
+            </div>
+          </form>
+        </div>
+        <div class="panel">
+          <h3>Fornecedores cadastrados</h3>
+          <div id="suppliersList" class="empty">Nenhum fornecedor cadastrado.</div>
+        </div>
+      </section>
+
+      <!-- RELATÓRIOS -->
+      <section class="page" id="reports">
+        <div class="page-heading">
+          <div>
+            <h1>Relatórios</h1>
+            <p>Resumo financeiro e operacional da empresa.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Resumo financeiro</h3>
+          <div id="reportSummary"></div>
+          <div class="form-actions">
+            <button class="primary-btn" id="exportCsv">Exportar despesas para Excel</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  onSnapshot,
+  query,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+/* ==================================
+   1. CONFIGURAÇÃO FIREBASE
+================================== */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCkxHfYzda0YMtbQDebKQVZ-QFtJENxz1w",
+  authDomain: "acustica-atos.firebaseapp.com",
+  projectId: "acustica-atos",
+  storageBucket: "acustica-atos.firebasestorage.app",
+  messagingSenderId: "216591364169",
+  appId: "1:216591364169:web:99ac5b01371d605d1b4f98",
+  measurementId: "G-X9BDPNTW6N"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+/* ==================================
+   2. VARIÁVEIS
+================================== */
+
+let works = [];
+let quotes = [];
+let expenses = [];
+let suppliers = [];
+let unsubscribers = [];
+
+const $ = id => document.getElementById(id);
+
+const money = value =>
+  Number(value || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
+
+const today = () => {
+  const d = new Date();
+  const local = new Date(d.getTime() - d.getTimezoneOffset() * 60000);
+  return local.toISOString().slice(0,10);
+};
+
+$("quoteDate").value = today();
+$("workDate").value = today();
+$("expenseDate").value = today();
+
+/* ==================================
+   3. LOGIN
+================================== */
+
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  $("loginMessage").textContent = "Verificando acesso...";
+
+  try {
+    await signInWithEmailAndPassword(
+      auth,
+      $("email").value.trim(),
+      $("password").value
+    );
+  } catch (error) {
+    console.error(error);
+    $("loginMessage").textContent =
+      "Não foi possível entrar. Confira seu e-mail e sua senha.";
+  }
+});
+
+$("logoutBtn").addEventListener("click", () => signOut(auth));
+
+onAuthStateChanged(auth, user => {
+  if (user) {
+    $("loginScreen").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    $("userEmail").textContent = user.email || "Usuário";
+    startDatabase();
+  } else {
+    unsubscribers.forEach(unsub => unsub());
+    unsubscribers = [];
+    $("app").classList.add("hidden");
+    $("loginScreen").classList.remove("hidden");
+    $("password").value = "";
+  }
+});
+
+/* ==================================
+   4. BANCO DE DADOS
+================================== */
+
+function startDatabase() {
+  unsubscribers.forEach(unsub => unsub());
+  unsubscribers = [];
+
+  const tables = [
+    ["works", works],
+    ["quotes", quotes],
+    ["expenses", expenses],
+    ["suppliers", suppliers]
+  ];
+
+  tables.forEach(([name]) => {
+    const ref = collection(db, name);
+
+    const unsub = onSnapshot(ref, snapshot => {
+      const data = snapshot.docs.map(doc => ({
+        id: doc.id,
+        ...doc.data()
+      }));
+
+      if (name === "works") works = data;
+      if (name === "quotes") quotes = data;
+      if (name === "expenses") expenses = data;
+      if (name === "suppliers") suppliers = data;
+
+      renderAll();
+    }, error => {
+      console.error("Erro ao carregar " + name, error);
+      alert("Erro ao acessar os dados. Confira as regras do Firebase.");
+    });
+
+    unsubscribers.push(unsub);
+  });
+}
+
+async function saveRecord(table, data) {
+  try {
+    await addDoc(collection(db, table), {
+      ...data,
+      createdAt: serverTimestamp()
+    });
+    return true;
+  } catch (error) {
+    console.error(error);
+    alert("Não foi possível salvar. Confira sua conexão e as regras do Firebase.");
+    return false;
+  }
+}
+
+/* ==================================
+   5. NAVEGAÇÃO
+================================== */
+
+document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelectorAll(".nav-btn").forEach(b =>
+      b.classList.remove("active")
+    );
+
+    document.querySelectorAll(".page").forEach(p =>
+      p.classList.remove("active")
+    );
+
+    button.classList.add("active");
+    $(button.dataset.page).classList.add("active");
+  });
+});
+
+/* ==================================
+   6. CADASTRO DE OBRAS
+================================== */
+
+$("workForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const limit = Number($("workLimit").value);
+
+  if (limit <= 0) {
+    alert("O limite precisa ser maior que zero.");
+    return;
+  }
+
+  const ok = await saveRecord("works", {
+    name: $("workName").value.trim(),
+    client: $("workClient").value.trim(),
+    limit,
+    date: $("workDate").value
+  });
+
+  if (ok) e.target.reset();
+  $("workDate").value = today();
+});
+
+/* ==================================
+   7. CADASTRO DE ORÇAMENTOS
+================================== */
+
+$("quoteForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const value = Number($("quoteValue").value);
+
+  if (value < 0) {
+    alert("Informe um valor válido.");
+    return;
+  }
+
+  const ok = await saveRecord("quotes", {
+    number: $("quoteNumber").value.trim(),
+    client: $("quoteClient").value.trim(),
+    date: $("quoteDate").value,
+    value
+  });
+
+  if (ok) e.target.reset();
+  $("quoteDate").value = today();
+});
+
+/* ==================================
+   8. CADASTRO DE DESPESAS
+================================== */
+
+$("expenseForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const work = works.find(w => w.id === $("expenseWork").value);
+  const value = Number($("expenseValue").value);
+
+  if (!work) {
+    alert("Selecione uma obra.");
+    return;
+  }
+
+  if (value <= 0) {
+    alert("Informe um valor válido.");
+    return;
+  }
+
+  const ok = await saveRecord("expenses", {
+    workId: work.id,
+    workName: work.name,
+    description: $("expenseDescription").value.trim(),
+    supplier: $("expenseSupplier").value.trim(),
+    date: $("expenseDate").value,
+    value
+  });
+
+  if (ok) e.target.reset();
+  $("expenseDate").value = today();
+});
+
+/* ==================================
+   9. FORNECEDORES
+================================== */
+
+$("supplierForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const ok = await saveRecord("suppliers", {
+    name: $("supplierName").value.trim(),
+    phone: $("supplierPhone").value.trim(),
+    email: $("supplierEmail").value.trim()
+  });
+
+  if (ok) e.target.reset();
+});
+
+/* ==================================
+   10. CÁLCULOS
+================================== */
+
+function spent(workId) {
+  return expenses
+    .filter(e => e.workId === workId)
+    .reduce((sum, e) => sum + Number(e.value || 0), 0);
+}
+
+function remaining(work) {
+  return Number(work.limit || 0) - spent(work.id);
+}
+
+function quoteStatus(quote) {
+  const created = new Date(quote.date + "T00:00:00");
+  const deadline = new Date(created);
+  deadline.setDate(deadline.getDate() + 15);
+
+  const days = Math.ceil(
+    (deadline - new Date(today() + "T00:00:00")) / 86400000
+  );
+
+  if (days < 0) {
+    return { text: "Vencido", css: "expired" };
+  }
+
+  if (days <= 3) {
+    return { text: "Próximo do vencimento", css: "warning" };
+  }
+
+  return { text: "Válido", css: "valid" };
+}
+
+/* ==================================
+   11. ATUALIZAÇÃO DAS TELAS
+================================== */
+
+function renderAll() {
+  renderDashboard();
+  renderWorks();
+  renderQuotes();
+  renderExpenses();
+  renderFinance();
+  renderSuppliers();
+  renderReports();
+  updateWorkSelect();
+}
+
+function renderDashboard() {
+  const totalSpent = expenses.reduce(
+    (sum, e) => sum + Number(e.value || 0), 0
+  );
+
+  const balance = works.reduce(
+    (sum, w) => sum + remaining(w), 0
+  );
+
+  const expired = quotes.filter(
+    q => quoteStatus(q).css === "expired"
+  ).length;
+
+  $("totalWorks").textContent = works.length;
+  $("expiredQuotes").textContent = expired;
+  $("totalExpenses").textContent = money(totalSpent);
+  $("totalBalance").textContent = money(balance);
+
+  const alerts = quotes.filter(
+    q => quoteStatus(q).css !== "valid"
+  );
+
+  $("alerts").innerHTML = alerts.length
+    ? `<div class="alert">Você possui ${alerts.length} orçamento(s) vencido(s) ou próximo(s) do vencimento. Confira a área de orçamentos.</div>`
+    : "";
+
+  $("dashboardWorks").innerHTML = works.length
+    ? works.map(w => `
+      <div style="margin-bottom:18px">
+        <b>${escapeHTML(w.name)}</b>
+        <p class="small-text">${money(remaining(w))} disponíveis de ${money(w.limit)}</p>
+        <div class="progress">
+          <div class="progress-fill" style="width:${Math.max(0,Math.min(100,remaining(w)/Number(w.limit)*100))}%"></div>
+        </div>
+      </div>
+    `).join("")
+    : "Nenhuma obra cadastrada.";
+
+  $("dashboardExpenses").innerHTML = expenses.length
+    ? [...expenses].sort((a,b) => b.date.localeCompare(a.date))
+      .slice(0,5).map(e => `
+        <div style="padding:10px 0;border-bottom:1px solid #eee">
+          <b>${escapeHTML(e.description)}</b>
+          <p class="small-text">${escapeHTML(e.workName || "")}</p>
+          <strong style="color:#d74747">${money(e.value)}</strong>
+        </div>
+      `).join("")
+    : "Nenhuma despesa lançada.";
+}
+
+function renderWorks() {
+  $("worksList").innerHTML = works.length
+    ? works.map(w => {
+      const spentValue = spent(w.id);
+      const balance = remaining(w);
+      const percentage = w.limit > 0
+        ? spentValue / w.limit * 100 : 0;
+
+      return `
+        <div class="panel" style="border-left:4px solid var(--orange)">
+          <h3>${escapeHTML(w.name)}</h3>
+          <p class="small-text">Cliente: ${escapeHTML(w.client)}</p>
+          <p style="margin-top:14px">Limite: <b>${money(w.limit)}</b></p>
+          <p>Gasto: <b>${money(spentValue)}</b></p>
+          <p style="color:${balance < 0 ? "red" : "green"}">
+            Disponível: <b>${money(balance)}</b>
+          </p>
+          <div class="progress">
+            <div class="progress-fill"
+              style="width:${Math.min(100,Math.max(0,percentage))}%;
+              background:${percentage > 100 ? "#d74747" : "#f07824"}">
+            </div>
+          </div>
+          <span class="small-text">${percentage.toFixed(1)}% do limite utilizado</span>
+        </div>
+      `;
+    }).join("")
+    : "Nenhuma obra cadastrada.";
+}
+
+function renderQuotes() {
+  $("quotesTable").innerHTML = quotes.length
+    ? quotes.map(q => {
+      const status = quoteStatus(q);
+      const deadline = new Date(q.date + "T00:00:00");
+      deadline.setDate(deadline.getDate() + 15);
+
+      return `
+        <tr>
+          <td>${escapeHTML(q.number)}</td>
+          <td>${escapeHTML(q.client)}</td>
+          <td>${formatDate(q.date)}</td>
+          <td>${deadline.toLocaleDateString("pt-BR")}</td>
+          <td>${money(q.value)}</td>
+          <td><span class="status ${status.css}">${status.text}</span></td>
+        </tr>
+      `;
+    }).join("")
+    : `<tr><td colspan="6" class="empty">Nenhum orçamento cadastrado.</td></tr>`;
+}
+
+function renderExpenses() {
+  $("expensesTable").innerHTML = expenses.length
+    ? [...expenses].sort((a,b) => b.date.localeCompare(a.date))
+      .map(e => `
+        <tr>
+          <td>${formatDate(e.date)}</td>
+          <td>${escapeHTML(e.workName || "")}</td>
+          <td>${escapeHTML(e.description)}</td>
+          <td>${escapeHTML(e.supplier || "-")}</td>
+          <td style="color:#d74747;font-weight:bold">${money(e.value)}</td>
+        </tr>
+      `).join("")
+    : `<tr><td colspan="5" class="empty">Nenhuma despesa cadastrada.</td></tr>`;
+}
+
+function renderFinance() {
+  $("financeList").innerHTML = works.length
+    ? works.map(w => {
+      const expensesValue = spent(w.id);
+      const balance = remaining(w);
+      const percent = w.limit > 0 ? expensesValue / w.limit * 100 : 0;
+
+      return `
+        <div style="margin-bottom:25px">
+          <h3>${escapeHTML(w.name)}</h3>
+          <div class="grid-two">
+            <p>Limite: <b>${money(w.limit)}</b></p>
+            <p>Gastos: <b>${money(expensesValue)}</b></p>
+          </div>
+          <div class="progress">
+            <div class="progress-fill"
+              style="width:${Math.min(100,Math.max(0,percent))}%;
+              background:${balance < 0 ? "#d74747" : "#f07824"}"></div>
+          </div>
+          <b style="color:${balance < 0 ? "#d74747" : "#16875b"}">
+            Saldo: ${money(balance)}
+          </b>
+          <span class="small-text"> (${percent.toFixed(1)}% utilizado)</span>
+        </div>
+      `;
+    }).join("")
+    : "Cadastre uma obra para começar.";
+}
+
+function renderSuppliers() {
+  $("suppliersList").innerHTML = suppliers.length
+    ? suppliers.map(s => `
+      <div style="padding:12px;border-bottom:1px solid #eee">
+        <b>${escapeHTML(s.name)}</b>
+        <p class="small-text">${escapeHTML(s.phone || "")} | ${escapeHTML(s.email || "")}</p>
+      </div>
+    `).join("")
+    : "Nenhum fornecedor cadastrado.";
+}
+
+function renderReports() {
+  const total = expenses.reduce(
+    (sum,e) => sum + Number(e.value || 0), 0
+  );
+
+  const limits = works.reduce(
+    (sum,w) => sum + Number(w.limit || 0), 0
+  );
+
+  $("reportSummary").innerHTML = `
+    <p>Quantidade de obras: <b>${works.length}</b></p>
+    <p style="margin-top:12px">Limites totais: <b>${money(limits)}</b></p>
+    <p style="margin-top:12px">Total gasto: <b>${money(total)}</b></p>
+    <p style="margin-top:12px">Saldo geral: <b>${money(limits-total)}</b></p>
+  `;
+}
+
+function updateWorkSelect() {
+  $("expenseWork").innerHTML =
+    '<option value="">Selecione uma obra</option>' +
+    works.map(w => `
+      <option value="${w.id}">${escapeHTML(w.name)}</option>
+    `).join("");
+}
+
+/* ==================================
+   12. EXPORTAR DESPESAS
+================================== */
+
+$("exportCsv").addEventListener("click", () => {
+  if (!expenses.length) {
+    alert("Não existem despesas para exportar.");
+    return;
+  }
+
+  const rows = [
+    ["Data","Obra","Descrição","Fornecedor","Valor"],
+    ...expenses.map(e => [
+      e.date, e.workName, e.description, e.supplier, e.value
+    ])
+  ];
+
+  const csv = "\uFEFF" + rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g,'""') + '"'
+    ).join(";")
+  ).join("\n");
+
+  const blob = new Blob([csv], {
+    type: "text/csv;charset=utf-8;"
+  });
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "acustica-atos-despesas.csv";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+/* ==================================
+   13. FUNÇÕES AUXILIARES
+================================== */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function formatDate(value) {
+  if (!value) return "-";
+  const [year,month,day] = value.split("-");
+  return `${day}/${month}/${year}`;
+}
+
+</script>
+</body>
+</html>
