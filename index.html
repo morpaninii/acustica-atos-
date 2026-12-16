@@ -410,17 +410,28 @@ const sum = (arr,fn) => arr.reduce((s,item)=>s+Number(fn(item)||0),0);
 
 ["quoteDate","workDate","expenseDate"].forEach(id=>$(id).value=today());
 
+
 /* LOGIN */
-$("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();
- $("loginMessage").textContent="Verificando acesso...";
- try {
-  await signInWithEmailAndPassword(auth,$("email").value.trim(),$("password").value);
- } catch(error) {
-  console.error(error);
-  $("loginMessage").textContent="Não foi possível entrar. Confira seu e-mail e senha.";
- }
+$("loginForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  $("loginMessage").textContent = "Verificando acesso...";
+
+  try {
+    const email = $("email").value.trim();
+    const password = $("password").value;
+
+    await signInWithEmailAndPassword(auth, email, password);
+
+    $("loginMessage").textContent = "Login realizado com sucesso!";
+  } catch (error) {
+    console.error("ERRO NO LOGIN:", error.code, error.message);
+
+    $("loginMessage").textContent =
+      "Erro: " + error.code;
+  }
 });
+
 
 $("logoutBtn").addEventListener("click",()=>signOut(auth));
 
