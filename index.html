@@ -1330,6 +1330,450 @@ function downloadFile(content,filename,type) {
  setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
+/* ==========================================
+   GERENCIAMENTO DE CATEGORIAS DE MATERIAIS
+========================================== */
+
+let categories = [];
+let categoriesUnsubscribe = null;
+
+/* ESTILOS DAS CATEGORIAS */
+const categoryStyle = document.createElement("style");
+categoryStyle.textContent = `
+.category-group {
+ border:1px solid #e8e8e8;
+ border-radius:10px;
+ margin-bottom:18px;
+ overflow:hidden;
+ background:white;
+}
+.category-header {
+ background:#28231f;
+ color:white;
+ padding:15px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.category-header h4 {
+ color:var(--orange);
+ font-size:15px;
+}
+.category-content {
+ padding:5px 15px;
+}
+.category-content table {
+ min-width:550px;
+}
+`;
+document.head.appendChild(categoryStyle);
+
+/* CRIA O PAINEL DE CATEGORIAS */
+const materialsSection = $("materials");
+const materialsHeading = materialsSection.querySelector(".page-heading");
+
+const categoryPanel = document.createElement("div");
+categoryPanel.className = "panel";
+categoryPanel.innerHTML = `
+ <h3>Gerenciar categorias</h3>
+
+ <form id="categoryForm">
+  <div class="form-grid">
+   <div class="field">
+    <label>Nome da nova categoria</label>
+    <input id="newCategoryName" required
+     placeholder="Ex: Isolamento acústico">
+   </div>
+
+   <div class="field" style="display:flex;align-items:end">
+    <button class="primary-btn" type="submit">
+     + Criar categoria
+    </button>
+   </div>
+  </div>
+ </form>
+
+ <div id="categoriesList" style="margin-top:20px">
+  <p class="empty">Carregando categorias...</p>
+ </div>
+`;
+
+materialsHeading.after(categoryPanel);
+
+/* TRANSFORMA O CAMPO DE CATEGORIA EM LISTA */
+const categoryField = $("materialCategory");
+categoryField.outerHTML = `
+ <select id="materialCategory">
+  <option value="">Sem categoria</option>
+ </select>
+`;
+
+/* NOME DAS CATEGORIAS */
+function getCategoryNames() {
+ const names = new Set();
+
+ categories.forEach(category => {
+  if(category.name && category.name.trim()) {
+   names.add(category.name.trim());
+  }
+ });
+
+ materials.forEach(material => {
+  if(material.category && material.category.trim()) {
+   names.add(material.category.trim());
+  }
+ });
+
+ return [...names].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+}
+
+/* ATUALIZA A LISTA DO CADASTRO */
+function renderCategoryOptions() {
+ const select = $("materialCategory");
+ if(!select) return;
+
+ const current = select.value;
+ const names = getCategoryNames();
+
+ select.innerHTML =
+  '<option value="">Sem categoria</option>' +
+  names.map(name =>
+   `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`
+  ).join("");
+
+ if(names.includes(current)) {
+  select.value = current;
+ }
+}
+
+/* MOSTRA AS CATEGORIAS CADASTRADAS */
+function renderCategoryManager() {
+ const names = getCategoryNames();
+
+ $("categoriesList").innerHTML = names.length
+  ? names.map(name => {
+     const category = categories.find(c =>
+      (c.name||"").trim().toLowerCase() === name.toLowerCase()
+     );
+
+     const linked = materials.filter(m =>
+      (m.category||"").trim().toLowerCase() === name.toLowerCase()
+     ).length;
+
+     return `
+      <div style="
+       display:flex;
+       justify-content:space-between;
+       align-items:center;
+       gap:10px;
+       padding:12px;
+       border-bottom:1px solid #eee;
+       flex-wrap:wrap;
+      ">
+       <div>
+        <b>${escapeHTML(name)}</b>
+        <p class="muted">${linked} material(is)</p>
+       </div>
+
+       <div style="display:flex;gap:7px;flex-wrap:wrap">
+        ${
+         category
+          ? `
+           <button class="secondary-btn small-btn"
+            data-edit-category="${category.id}">
+            Renomear
+           </button>
+
+           <button class="danger-btn small-btn"
+            data-delete-category="${category.id}">
+            Excluir
+           </button>
+          `
+          : `
+           <button class="secondary-btn small-btn"
+            data-adopt-category="${escapeHTML(name)}">
+            Cadastrar categoria
+           </button>
+          `
+        }
+       </div>
+      </div>
+     `;
+    }).join("")
+  : '<p class="empty">Nenhuma categoria criada ainda.</p>';
+
+ document.querySelectorAll("[data-edit-category]").forEach(button => {
+  button.onclick = () => editCategory(button.dataset.editCategory);
+ });
+
+ document.querySelectorAll("[data-delete-category]").forEach(button => {
+  button.onclick = () => deleteCategory(button.dataset.deleteCategory);
+ });
+
+ document.querySelectorAll("[data-adopt-category]").forEach(button => {
+  button.onclick = () => adoptCategory(button.dataset.adoptCategory);
+ });
+}
+
+/* CRIAR CATEGORIA */
+$("categoryForm").addEventListener("submit",async e => {
+ e.preventDefault();
+
+ const name = $("newCategoryName").value.trim();
+
+ if(!name) return;
+
+ const exists = getCategoryNames().some(category =>
+  category.toLowerCase() === name.toLowerCase()
+ );
+
+ if(exists) {
+  alert("Essa categoria já existe.");
+  return;
+ }
+
+ const ok = await saveRecord("materialCategories",{name});
+
+ if(ok) {
+  e.target.reset();
+ }
+});
+
+/* CADASTRAR CATEGORIA ANTIGA */
+async function adoptCategory(name) {
+ const exists = categories.some(c =>
+  (c.name||"").trim().toLowerCase() === name.toLowerCase()
+ );
+
+ if(exists) return;
+
+ await saveRecord("materialCategories",{name});
+}
+
+/* RENOMEAR CATEGORIA */
+async function editCategory(id) {
+ const category = categories.find(c => c.id === id);
+ if(!category) return;
+
+ const oldName = category.name;
+
+ const newName = prompt(
+  "Novo nome da categoria:",
+  oldName
+ );
+
+ if(newName === null) return;
+
+ const name = newName.trim();
+
+ if(!name) {
+  alert("Informe um nome válido.");
+  return;
+ }
+
+ const duplicate = getCategoryNames().some(c =>
+  c.toLowerCase() === name.toLowerCase() &&
+  c.toLowerCase() !== oldName.toLowerCase()
+ );
+
+ if(duplicate) {
+  alert("Já existe uma categoria com esse nome.");
+  return;
+ }
+
+ try {
+  const linked = materials.filter(m =>
+   (m.category||"").trim().toLowerCase() ===
+   oldName.trim().toLowerCase()
+  );
+
+  const updated = await updateRecord(
+   "materialCategories",
+   id,
+   {name}
+  );
+
+  if(!updated) return;
+
+  for(const material of linked) {
+   const ok = await updateRecord(
+    "materials",
+    material.id,
+    {category:name}
+   );
+
+   if(!ok) {
+    alert("A categoria foi renomeada, mas alguns materiais não foram atualizados. Confira o Firebase.");
+    return;
+   }
+  }
+
+  alert("Categoria renomeada com sucesso!");
+
+ } catch(error) {
+  console.error(error);
+  alert("Não foi possível renomear a categoria.");
+ }
+}
+
+/* EXCLUIR CATEGORIA */
+async function deleteCategory(id) {
+ const category = categories.find(c => c.id === id);
+ if(!category) return;
+
+ const linked = materials.filter(m =>
+  (m.category||"").trim().toLowerCase() ===
+  category.name.trim().toLowerCase()
+ );
+
+ if(linked.length) {
+  alert(
+   `Esta categoria possui ${linked.length} material(is).\n\n` +
+   "Antes de excluí-la, edite os materiais e mude a categoria ou deixe-os sem categoria."
+  );
+  return;
+ }
+
+ if(!confirm(`Excluir a categoria "${category.name}"?`)) return;
+
+ await deleteRecord("materialCategories",id);
+}
+
+/* AGRUPA OS MATERIAIS POR CATEGORIA */
+function renderMaterials() {
+ renderCategoryOptions();
+ renderCategoryManager();
+
+ const search = ($("materialSearch").value||"").toLowerCase();
+
+ const filtered = materials.filter(m =>
+  `${m.name||""} ${m.category||""} ${m.unit||""}`
+   .toLowerCase()
+   .includes(search)
+ );
+
+ const grouped = {};
+
+ filtered.forEach(material => {
+  const category = material.category?.trim() || "Sem categoria";
+
+  if(!grouped[category]) {
+   grouped[category] = [];
+  }
+
+  grouped[category].push(material);
+ });
+
+ const categoryNames = Object.keys(grouped).sort((a,b) => {
+  if(a === "Sem categoria") return 1;
+  if(b === "Sem categoria") return -1;
+
+  return a.localeCompare(b,"pt-BR");
+ });
+
+ $("materialsTable").innerHTML = categoryNames.length
+  ? categoryNames.map(category => `
+    <tr>
+     <td colspan="5" style="padding:0;border:0">
+
+      <div class="category-group">
+
+       <div class="category-header">
+        <h4>${escapeHTML(category)}</h4>
+        <span style="font-size:12px;color:#ddd">
+         ${grouped[category].length} material(is)
+        </span>
+       </div>
+
+       <div class="category-content">
+        <table>
+         <thead>
+          <tr>
+           <th>Material</th>
+           <th>Categoria</th>
+           <th>Unidade</th>
+           <th>Preço atual</th>
+           <th>Ações</th>
+          </tr>
+         </thead>
+
+         <tbody>
+          ${grouped[category].map(m => `
+           <tr>
+            <td><b>${escapeHTML(m.name)}</b></td>
+            <td>${escapeHTML(m.category||"-")}</td>
+            <td>${escapeHTML(m.unit||"unidade")}</td>
+            <td><b>${money(m.price)}</b></td>
+            <td>
+             <button class="secondary-btn small-btn"
+              data-edit-material="${m.id}">
+              Editar
+             </button>
+
+             <button class="danger-btn small-btn"
+              data-delete-material="${m.id}">
+              Excluir
+             </button>
+            </td>
+           </tr>
+          `).join("")}
+         </tbody>
+        </table>
+       </div>
+
+      </div>
+     </td>
+    </tr>
+   `).join("")
+  : '<tr><td colspan="5" class="empty">Nenhum material encontrado.</td></tr>';
+
+ document.querySelectorAll("[data-edit-material]").forEach(button => {
+  button.onclick = () => editMaterial(button.dataset.editMaterial);
+ });
+
+ document.querySelectorAll("[data-delete-material]").forEach(button => {
+  button.onclick = () => deleteMaterial(button.dataset.deleteMaterial);
+ });
+
+}
+
+/* SINCRONIZA CATEGORIAS COM O FIREBASE */
+onAuthStateChanged(auth,user => {
+ if(user) {
+  if(categoriesUnsubscribe) {
+   categoriesUnsubscribe();
+  }
+
+  categoriesUnsubscribe = onSnapshot(
+   collection(db,"materialCategories"),
+   snapshot => {
+    categories = snapshot.docs.map(d => ({
+     id:d.id,
+     ...d.data()
+    }));
+
+    renderMaterials();
+   },
+   error => {
+    console.error("Erro nas categorias:",error);
+    alert(
+     "Não foi possível carregar as categorias. Confira as regras do Firestore."
+    );
+   }
+  );
+
+ } else {
+  if(categoriesUnsubscribe) {
+   categoriesUnsubscribe();
+   categoriesUnsubscribe = null;
+  }
+
+  categories = [];
+ }
+});
+
 /* INICIALIZAÇÃO */
 renderAll();
 addQuoteLine();
