@@ -44,7 +44,10 @@ const formatDate = value => {
 };
 const sum = (arr,fn) => arr.reduce((s,item)=>s+Number(fn(item)||0),0);
 
-["quoteDate","workDate","expenseDate"].forEach(id=>$(id).value=today());
+["quoteDate","workDate","expenseDate"].forEach(id => {
+  const campo = $(id);
+  if (campo) campo.value = today();
+});
 
 /* LOGIN */
 $("loginForm").addEventListener("submit",async e=>{
