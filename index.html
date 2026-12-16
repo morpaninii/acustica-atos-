@@ -1,3 +1,367 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Acústica Atos | Gestão Empresarial</title>
+
+<style>
+:root {
+  --orange:#f07824;
+  --black:#171717;
+  --panel:#222;
+  --background:#f4f4f4;
+  --white:#fff;
+  --gray:#888;
+  --green:#16875b;
+  --red:#d74747;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--background);color:#222}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.primary-btn{background:var(--orange);color:#171717;border:0;border-radius:7px;padding:12px 17px;font-weight:bold}
+.secondary-btn{background:#eee;border:0;border-radius:7px;padding:11px 15px}
+.danger-btn{background:#ffe2e2;color:#b52b2b;border:0;border-radius:7px;padding:8px 11px}
+.small-btn{padding:7px 10px;font-size:12px}
+.muted{color:var(--gray);font-size:12px}
+.orange{color:var(--orange)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--black);padding:20px}
+.login-card{background:#242424;padding:40px;width:100%;max-width:410px;border-radius:16px;color:white;box-shadow:0 15px 50px #0008}
+.logo{text-align:center;margin-bottom:30px}
+.logo-mark{background:var(--orange);color:var(--black);width:55px;height:55px;display:grid;place-items:center;border-radius:12px;margin:0 auto 12px;font-size:27px;font-weight:bold}
+.logo h1{color:var(--orange);font-size:26px;letter-spacing:2px}
+.logo p{color:#aaa;font-size:11px;margin-top:7px}
+.login-card label{display:block;margin:16px 0 7px;font-size:13px}
+.login-card input{width:100%;padding:13px;background:#333;border:1px solid #444;color:white;border-radius:7px}
+.login-card .primary-btn{width:100%;margin-top:23px}
+#loginMessage{color:#ff9b80;font-size:13px;margin-top:15px}
+#app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--black);color:white;padding:25px 15px;flex-shrink:0}
+.sidebar-logo{padding:5px 12px 25px}
+.sidebar-logo h2{color:var(--orange);font-size:20px;letter-spacing:1px}
+.sidebar-logo p{font-size:10px;color:#999;margin-top:5px}
+.menu-label{font-size:10px;color:#777;padding:15px 12px 8px;text-transform:uppercase;letter-spacing:1px}
+.nav-btn{display:block;width:100%;text-align:left;border:0;background:transparent;color:#bbb;padding:12px;border-radius:7px;margin:3px 0;font-size:14px}
+.nav-btn:hover,.nav-btn.active{background:#34271f;color:var(--orange)}
+.logout{color:#ff9671;margin-top:25px}
+.main{flex:1;min-width:0}
+.topbar{background:white;height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;border-bottom:1px solid #eee}
+.topbar span{font-size:13px;color:#777}
+.user-info{display:flex;gap:12px;align-items:center;font-size:13px}
+.avatar{width:35px;height:35px;border-radius:50%;background:#fce4d2;color:#a64c13;display:grid;place-items:center;font-weight:bold}
+.content{padding:30px;max-width:1600px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+.page-heading h1{font-size:25px}
+.page-heading p{color:var(--gray);font-size:13px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:25px}
+.stat-card{background:white;padding:22px;border-radius:10px;border:1px solid #eee;border-left:4px solid var(--orange)}
+.stat-card p{color:#777;font-size:12px}
+.stat-card h2{font-size:23px;margin-top:13px;overflow-wrap:anywhere}
+.panel{background:white;padding:23px;border-radius:10px;border:1px solid #eee;margin-bottom:20px}
+.panel h3{margin-bottom:18px;font-size:16px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:550px}
+th{text-align:left;padding:13px;color:#777;background:#f8f8f8;font-weight:600}
+td{padding:13px;border-bottom:1px solid #eee;vertical-align:middle}
+.empty{text-align:center;padding:28px;color:#999}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field label{display:block;font-size:12px;color:#666;margin-bottom:7px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;background:white}
+.form-actions{display:flex;justify-content:flex-end;margin-top:20px;gap:10px;flex-wrap:wrap}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block}
+.valid{background:#e0f4e9;color:#16804e}
+.warning{background:#fff0d5;color:#9b6500}
+.expired{background:#ffe2e2;color:#bc3333}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.progress-fill{height:100%;background:var(--orange);border-radius:20px}
+.small-text{color:#888;font-size:12px}
+.alert{background:#fff3e8;color:#98490e;border-left:4px solid var(--orange);padding:14px;border-radius:6px;font-size:13px;margin-bottom:20px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.filters .field{min-width:150px;flex:1}
+.filters input,.filters select{width:100%;padding:10px;border:1px solid #ddd;border-radius:7px;background:white}
+.material-line{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:9px;align-items:end;margin-bottom:10px}
+.material-line input,.material-line select{width:100%;padding:10px;border:1px solid #ddd;border-radius:7px}
+.total-box{background:#fff5ec;border:1px solid #f5d1b6;padding:17px;border-radius:8px;text-align:right;margin-top:15px}
+.total-box strong{font-size:24px;color:#bd5a13}
+.report-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.report-tab{padding:10px 15px;border:1px solid #ddd;border-radius:7px;background:white}
+.report-tab.active{background:#34271f;color:var(--orange);border-color:#34271f}
+.report-card{background:#fafafa;border:1px solid #eee;padding:15px;border-radius:8px}
+.report-card p{font-size:12px;color:#777}
+.report-card strong{display:block;font-size:20px;margin-top:8px}
+.item-list{margin:12px 0}
+.item-list li{margin:6px 0;font-size:13px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ #app{display:block}
+ .sidebar{width:100%;padding:12px}
+ .sidebar-logo{padding:8px}
+ .sidebar nav{display:flex;overflow-x:auto;gap:5px}
+ .menu-label{display:none}
+ .nav-btn{width:auto;white-space:nowrap;padding:10px}
+ .logout{margin:0}
+ .topbar{padding:0 15px;height:58px}
+ .content{padding:18px 13px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat-card{padding:14px}
+ .stat-card h2{font-size:17px}
+ .grid-two,.form-grid{grid-template-columns:1fr}
+ .panel{padding:15px}
+ .material-line{grid-template-columns:1fr 1fr}
+ .material-line .material-name{grid-column:1/-1}
+}
+@media print{
+ body{background:white}
+ .sidebar,.topbar,.no-print,#loginScreen{display:none!important}
+ #app{display:block}
+ .main,.content{padding:0;margin:0;max-width:none}
+ .page{display:none!important}
+ #reports{display:block!important}
+ #reports .panel{border:0;box-shadow:none}
+ #reportOutput{display:block!important}
+ .report-card{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="logo">
+   <div class="logo-mark">A</div>
+   <h1>ACÚSTICA ATOS</h1>
+   <p>GESTÃO DE OBRAS E ORÇAMENTOS</p>
+  </div>
+  <form id="loginForm">
+   <label>E-mail</label>
+   <input id="email" type="email" placeholder="Seu e-mail" required>
+   <label>Senha</label>
+   <input id="password" type="password" placeholder="Sua senha" required>
+   <button class="primary-btn" type="submit">ENTRAR NO SISTEMA</button>
+  </form>
+  <div id="loginMessage"></div>
+ </div>
+</section>
+
+<div id="app" class="hidden">
+ <aside class="sidebar">
+  <div class="sidebar-logo">
+   <h2>ACÚSTICA ATOS</h2>
+   <p>GESTÃO EMPRESARIAL</p>
+  </div>
+  <nav>
+   <div class="menu-label">Principal</div>
+   <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+   <button class="nav-btn" data-page="quotes">▤ Orçamentos</button>
+   <button class="nav-btn" data-page="works">▣ Obras</button>
+   <button class="nav-btn" data-page="materials">▧ Tabela de preços</button>
+   <div class="menu-label">Financeiro</div>
+   <button class="nav-btn" data-page="finance">▰ Financeiro</button>
+   <button class="nav-btn" data-page="expenses">▤ Extrato de despesas</button>
+   <div class="menu-label">Empresa</div>
+   <button class="nav-btn" data-page="suppliers">♙ Fornecedores</button>
+   <button class="nav-btn" data-page="reports">▥ Relatórios</button>
+   <button class="nav-btn logout" id="logoutBtn">↪ Sair do sistema</button>
+  </nav>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <span>Acústica Atos / Gestão</span>
+   <div class="user-info">
+    <div class="avatar">A</div>
+    <span id="userEmail">Usuário</span>
+   </div>
+  </header>
+
+  <div class="content">
+
+   <section class="page active" id="dashboard">
+    <div class="page-heading">
+     <div><h1>Visão geral</h1><p>Bem-vindo ao painel de gestão da Acústica Atos.</p></div>
+    </div>
+    <div id="alerts"></div>
+    <div class="stats">
+     <div class="stat-card"><p>Obras cadastradas</p><h2 id="totalWorks">0</h2></div>
+     <div class="stat-card"><p>Orçamentos vencidos</p><h2 id="expiredQuotes">0</h2></div>
+     <div class="stat-card"><p>Total de despesas</p><h2 id="totalExpenses">R$ 0,00</h2></div>
+     <div class="stat-card"><p>Saldo disponível</p><h2 id="totalBalance">R$ 0,00</h2></div>
+    </div>
+    <div class="grid-two">
+     <div class="panel"><h3>Obras e saldo disponível</h3><div id="dashboardWorks" class="empty">Nenhuma obra cadastrada.</div></div>
+     <div class="panel"><h3>Últimas despesas</h3><div id="dashboardExpenses" class="empty">Nenhuma despesa lançada.</div></div>
+    </div>
+   </section>
+
+   <section class="page" id="quotes">
+    <div class="page-heading"><div><h1>Orçamentos</h1><p>Monte propostas com materiais da sua tabela de preços.</p></div></div>
+    <div class="panel">
+     <h3>Novo orçamento</h3>
+     <form id="quoteForm">
+      <div class="form-grid">
+       <div class="field"><label>Número do orçamento</label><input id="quoteNumber" required placeholder="Ex: 1025"></div>
+       <div class="field"><label>Cliente / Obra</label><input id="quoteClient" required placeholder="Nome do cliente"></div>
+       <div class="field"><label>Data de criação</label><input id="quoteDate" type="date" required></div>
+       <div class="field"><label>Validade (dias)</label><input id="quoteValidity" type="number" min="1" value="15" required></div>
+      </div>
+      <div style="margin-top:24px">
+       <h3>Materiais do orçamento</h3>
+       <div id="quoteItems"></div>
+       <button type="button" class="secondary-btn" id="addQuoteItem">+ Adicionar material</button>
+      </div>
+      <div class="field" style="margin-top:18px">
+       <label>Observações</label>
+       <input id="quoteNotes" placeholder="Informações adicionais (opcional)">
+      </div>
+      <div class="total-box">
+       <p>Total do orçamento</p>
+       <strong id="quoteGrandTotal">R$ 0,00</strong>
+      </div>
+      <div class="form-actions"><button class="primary-btn" type="submit">Cadastrar orçamento</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <h3>Lista de orçamentos</h3>
+     <div class="table-wrap"><table>
+      <thead><tr><th>Número</th><th>Cliente</th><th>Criação</th><th>Validade</th><th>Valor</th><th>Status</th></tr></thead>
+      <tbody id="quotesTable"></tbody>
+     </table></div>
+    </div>
+   </section>
+
+   <section class="page" id="works">
+    <div class="page-heading"><div><h1>Gestão de obras</h1><p>Cadastre suas obras e defina os limites financeiros.</p></div></div>
+    <div class="panel">
+     <h3>Cadastrar nova obra</h3>
+     <form id="workForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome da obra</label><input id="workName" required placeholder="Ex: Obra do Renato"></div>
+       <div class="field"><label>Cliente</label><input id="workClient" required placeholder="Nome do cliente"></div>
+       <div class="field"><label>Limite financeiro (R$)</label><input id="workLimit" type="number" min="0.01" step="0.01" required></div>
+       <div class="field"><label>Data de início</label><input id="workDate" type="date" required></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar obra</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Obras cadastradas</h3><div id="worksList" class="empty">Nenhuma obra cadastrada.</div></div>
+   </section>
+
+   <section class="page" id="materials">
+    <div class="page-heading"><div><h1>Tabela de preços</h1><p>Cadastre e atualize os preços dos materiais da empresa.</p></div></div>
+    <div class="panel">
+     <h3>Cadastrar material</h3>
+     <form id="materialForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome do material</label><input id="materialName" required placeholder="Ex: Lã de vidro"></div>
+       <div class="field"><label>Categoria</label><input id="materialCategory" placeholder="Ex: Isolamento acústico"></div>
+       <div class="field"><label>Unidade de medida</label>
+        <select id="materialUnit" required>
+         <option value="unidade">Unidade</option><option value="m²">m²</option><option value="m">Metro</option><option value="m³">m³</option><option value="placa">Placa</option><option value="barra">Barra</option><option value="rolo">Rolo</option><option value="kg">Kg</option><option value="litro">Litro</option><option value="caixa">Caixa</option><option value="pacote">Pacote</option><option value="par">Par</option>
+        </select>
+       </div>
+       <div class="field"><label>Preço unitário (R$)</label><input id="materialPrice" type="number" min="0" step="0.01" required placeholder="0,00"></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar material</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="page-heading" style="margin-bottom:15px">
+      <h3 style="margin:0">Materiais cadastrados</h3>
+      <div class="field"><input id="materialSearch" placeholder="Pesquisar material..."></div>
+     </div>
+     <div class="table-wrap"><table>
+      <thead><tr><th>Material</th><th>Categoria</th><th>Unidade</th><th>Preço atual</th><th>Ações</th></tr></thead>
+      <tbody id="materialsTable"></tbody>
+     </table></div>
+    </div>
+   </section>
+
+   <section class="page" id="finance">
+    <div class="page-heading"><div><h1>Controle financeiro</h1><p>Acompanhe os limites e os saldos das obras.</p></div></div>
+    <div class="panel"><h3>Distribuição dos limites financeiros</h3><div id="financeList" class="empty">Cadastre uma obra para começar.</div></div>
+   </section>
+
+   <section class="page" id="expenses">
+    <div class="page-heading"><div><h1>Extrato de despesas</h1><p>Registre todas as compras e pagamentos das obras.</p></div></div>
+    <div class="panel">
+     <h3>Lançar nova despesa</h3>
+     <form id="expenseForm">
+      <div class="form-grid">
+       <div class="field"><label>Obra</label><select id="expenseWork" required><option value="">Selecione uma obra</option></select></div>
+       <div class="field"><label>Descrição da compra</label><input id="expenseDescription" required placeholder="Ex: Compra de materiais"></div>
+       <div class="field"><label>Fornecedor</label><input id="expenseSupplier" placeholder="Nome do fornecedor"></div>
+       <div class="field"><label>Data da compra</label><input id="expenseDate" type="date" required></div>
+       <div class="field"><label>Valor (R$)</label><input id="expenseValue" type="number" min="0.01" step="0.01" required></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Registrar despesa</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Histórico de despesas</h3><div class="table-wrap"><table>
+     <thead><tr><th>Data</th><th>Obra</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th></tr></thead>
+     <tbody id="expensesTable"></tbody>
+    </table></div></div>
+   </section>
+
+   <section class="page" id="suppliers">
+    <div class="page-heading"><div><h1>Fornecedores</h1><p>Cadastro e organização dos seus fornecedores.</p></div></div>
+    <div class="panel">
+     <h3>Novo fornecedor</h3>
+     <form id="supplierForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome do fornecedor</label><input id="supplierName" required></div>
+       <div class="field"><label>Telefone / WhatsApp</label><input id="supplierPhone"></div>
+       <div class="field"><label>E-mail</label><input id="supplierEmail" type="email"></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar fornecedor</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Fornecedores cadastrados</h3><div id="suppliersList" class="empty">Nenhum fornecedor cadastrado.</div></div>
+   </section>
+
+   <section class="page" id="reports">
+    <div class="page-heading"><div><h1>Relatórios</h1><p>Relatórios financeiros e comerciais da Acústica Atos.</p></div></div>
+    <div class="panel no-print">
+     <h3>Filtros do relatório</h3>
+     <div class="filters">
+      <div class="field"><label>Data inicial</label><input id="reportStart" type="date"></div>
+      <div class="field"><label>Data final</label><input id="reportEnd" type="date"></div>
+      <div class="field"><label>Obra</label><select id="reportWork"><option value="">Todas as obras</option></select></div>
+      <div class="field"><label>Tipo de relatório</label>
+       <select id="reportType">
+        <option value="general">Relatório geral</option>
+        <option value="works">Relatório por obras</option>
+        <option value="quotes">Relatório por orçamentos</option>
+       </select>
+      </div>
+     </div>
+     <div class="form-actions">
+      <button class="secondary-btn" id="clearReportFilters">Limpar filtros</button>
+      <button class="primary-btn" id="refreshReport">Gerar relatório</button>
+      <button class="primary-btn" id="exportReport">Exportar Excel / CSV</button>
+      <button class="secondary-btn" id="printReport">Salvar PDF / Imprimir</button>
+     </div>
+    </div>
+    <div class="panel" id="reportOutput">
+     <h3 id="reportTitle">Relatório geral</h3>
+     <p class="muted" id="reportPeriod"></p>
+     <div id="reportSummary" style="margin-top:18px"></div>
+     <div id="reportDetails" style="margin-top:22px"></div>
+    </div>
+   </section>
+
+  </div>
+ </main>
+</div>
+
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
@@ -44,10 +408,7 @@ const formatDate = value => {
 };
 const sum = (arr,fn) => arr.reduce((s,item)=>s+Number(fn(item)||0),0);
 
-["quoteDate","workDate","expenseDate"].forEach(id => {
-  const campo = $(id);
-  if (campo) campo.value = today();
-});
+["quoteDate","workDate","expenseDate"].forEach(id=>$(id).value=today());
 
 /* LOGIN */
 $("loginForm").addEventListener("submit",async e=>{
@@ -962,3 +1323,5 @@ function downloadFile(content,filename,type) {
 renderAll();
 addQuoteLine();
 </script>
+</body>
+</html>
