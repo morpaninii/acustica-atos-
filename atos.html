@@ -1,1 +1,1938 @@
+```html
+     <div class="stat-card"><p>Saldo disponível</p><h2 id="totalBalance">R$ 0,00</h2></div>
+    </div>
+    <div class="grid-two">
+     <div class="panel"><h3>Obras e saldo disponível</h3><div id="dashboardWorks" class="empty">Nenhuma obra cadastrada.</div></div>
+     <div class="panel"><h3>Últimas despesas</h3><div id="dashboardExpenses" class="empty">Nenhuma despesa lançada.</div></div>
+    </div>
+   </section>
 
+   <section class="page" id="quotes">
+    <div class="page-heading"><div><h1>Orçamentos</h1><p>Monte propostas com materiais da sua tabela de preços.</p></div></div>
+    <div class="panel">
+     <h3>Novo orçamento</h3>
+     <form id="quoteForm">
+      <div class="form-grid">
+       <div class="field"><label>Número do orçamento</label><input id="quoteNumber" required placeholder="Ex: 1025"></div>
+       <div class="field"><label>Cliente / Obra</label><input id="quoteClient" required placeholder="Nome do cliente"></div>
+       <div class="field"><label>Data de criação</label><input id="quoteDate" type="date" required></div>
+       <div class="field"><label>Validade (dias)</label><input id="quoteValidity" type="number" min="1" value="15" required></div>
+      </div>
+      <div style="margin-top:24px">
+       <h3>Materiais do orçamento</h3>
+       <div id="quoteItems"></div>
+       <button type="button" class="secondary-btn" id="addQuoteItem">+ Adicionar material</button>
+      </div>
+      <div class="field" style="margin-top:18px">
+       <label>Observações</label>
+       <input id="quoteNotes" placeholder="Informações adicionais (opcional)">
+      </div>
+      <div class="total-box">
+       <p>Total do orçamento</p>
+       <strong id="quoteGrandTotal">R$ 0,00</strong>
+      </div>
+      <div class="form-actions"><button class="primary-btn" type="submit">Cadastrar orçamento</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <h3>Lista de orçamentos</h3>
+     <div class="table-wrap"><table>
+      <thead><tr><th>Número</th><th>Cliente</th><th>Criação</th><th>Validade</th><th>Valor</th><th>Status</th></tr></thead>
+      <tbody id="quotesTable"></tbody>
+     </table></div>
+    </div>
+   </section>
+
+   <section class="page" id="works">
+    <div class="page-heading"><div><h1>Gestão de obras</h1><p>Cadastre suas obras e defina os limites financeiros.</p></div></div>
+    <div class="panel">
+     <h3>Cadastrar nova obra</h3>
+     <form id="workForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome da obra</label><input id="workName" required placeholder="Ex: Obra do Renato"></div>
+       <div class="field"><label>Cliente</label><input id="workClient" required placeholder="Nome do cliente"></div>
+       <div class="field"><label>Limite financeiro (R$)</label><input id="workLimit" type="number" min="0.01" step="0.01" required></div>
+       <div class="field"><label>Data de início</label><input id="workDate" type="date" required></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar obra</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Obras cadastradas</h3><div id="worksList" class="empty">Nenhuma obra cadastrada.</div></div>
+   </section>
+
+   <section class="page" id="materials">
+    <div class="page-heading"><div><h1>Tabela de preços</h1><p>Cadastre e atualize os preços dos materiais da empresa.</p></div></div>
+    <div class="panel">
+     <h3>Cadastrar material</h3>
+     <form id="materialForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome do material</label><input id="materialName" required placeholder="Ex: Lã de vidro"></div>
+       <div class="field"><label>Categoria</label><input id="materialCategory" placeholder="Ex: Isolamento acústico"></div>
+       <div class="field"><label>Unidade de medida</label>
+        <select id="materialUnit" required>
+         <option value="unidade">Unidade</option><option value="m²">m²</option><option value="m">Metro</option><option value="m³">m³</option><option value="placa">Placa</option><option value="barra">Barra</option><option value="rolo">Rolo</option><option value="kg">Kg</option><option value="litro">Litro</option><option value="caixa">Caixa</option><option value="pacote">Pacote</option><option value="par">Par</option>
+        </select>
+       </div>
+       <div class="field"><label>Preço unitário (R$)</label><input id="materialPrice" type="number" min="0" step="0.01" required placeholder="0,00"></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar material</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="page-heading" style="margin-bottom:15px">
+      <h3 style="margin:0">Materiais cadastrados</h3>
+      <div class="field"><input id="materialSearch" placeholder="Pesquisar material..."></div>
+     </div>
+     <div class="table-wrap"><table>
+      <thead><tr><th>Material</th><th>Categoria</th><th>Unidade</th><th>Preço atual</th><th>Ações</th></tr></thead>
+      <tbody id="materialsTable"></tbody>
+     </table></div>
+    </div>
+   </section>
+
+   <section class="page" id="finance">
+    <div class="page-heading"><div><h1>Controle financeiro</h1><p>Acompanhe os limites e os saldos das obras.</p></div></div>
+    <div class="panel"><h3>Distribuição dos limites financeiros</h3><div id="financeList" class="empty">Cadastre uma obra para começar.</div></div>
+   </section>
+
+   <section class="page" id="expenses">
+    <div class="page-heading"><div><h1>Extrato de despesas</h1><p>Registre todas as compras e pagamentos das obras.</p></div></div>
+    <div class="panel">
+     <h3>Lançar nova despesa</h3>
+     <form id="expenseForm">
+      <div class="form-grid">
+       <div class="field"><label>Obra</label><select id="expenseWork" required><option value="">Selecione uma obra</option></select></div>
+       <div class="field"><label>Descrição da compra</label><input id="expenseDescription" required placeholder="Ex: Compra de materiais"></div>
+       <div class="field"><label>Fornecedor</label><input id="expenseSupplier" placeholder="Nome do fornecedor"></div>
+       <div class="field"><label>Data da compra</label><input id="expenseDate" type="date" required></div>
+       <div class="field"><label>Valor (R$)</label><input id="expenseValue" type="number" min="0.01" step="0.01" required></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Registrar despesa</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Histórico de despesas</h3><div class="table-wrap"><table>
+     <thead><tr><th>Data</th><th>Obra</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th></tr></thead>
+     <tbody id="expensesTable"></tbody>
+    </table></div></div>
+   </section>
+
+   <section class="page" id="suppliers">
+    <div class="page-heading"><div><h1>Fornecedores</h1><p>Cadastro e organização dos seus fornecedores.</p></div></div>
+    <div class="panel">
+     <h3>Novo fornecedor</h3>
+     <form id="supplierForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome do fornecedor</label><input id="supplierName" required></div>
+       <div class="field"><label>Telefone / WhatsApp</label><input id="supplierPhone"></div>
+       <div class="field"><label>E-mail</label><input id="supplierEmail" type="email"></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar fornecedor</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Fornecedores cadastrados</h3><div id="suppliersList" class="empty">Nenhum fornecedor cadastrado.</div></div>
+   </section>
+
+   <section class="page" id="reports">
+    <div class="page-heading"><div><h1>Relatórios</h1><p>Relatórios financeiros e comerciais da Acústica Atos.</p></div></div>
+    <div class="panel no-print">
+     <h3>Filtros do relatório</h3>
+     <div class="filters">
+      <div class="field"><label>Data inicial</label><input id="reportStart" type="date"></div>
+      <div class="field"><label>Data final</label><input id="reportEnd" type="date"></div>
+      <div class="field"><label>Obra</label><select id="reportWork"><option value="">Todas as obras</option></select></div>
+      <div class="field"><label>Tipo de relatório</label>
+       <select id="reportType">
+        <option value="general">Relatório geral</option>
+        <option value="works">Relatório por obras</option>
+        <option value="quotes">Relatório por orçamentos</option>
+       </select>
+      </div>
+     </div>
+     <div class="form-actions">
+      <button class="secondary-btn" id="clearReportFilters">Limpar filtros</button>
+      <button class="primary-btn" id="refreshReport">Gerar relatório</button>
+      <button class="primary-btn" id="exportReport">Exportar Excel / CSV</button>
+      <button class="secondary-btn" id="printReport">Salvar PDF / Imprimir</button>
+     </div>
+    </div>
+    <div class="panel" id="reportOutput">
+     <h3 id="reportTitle">Relatório geral</h3>
+     <p class="muted" id="reportPeriod"></p>
+     <div id="reportSummary" style="margin-top:18px"></div>
+     <div id="reportDetails" style="margin-top:22px"></div>
+    </div>
+   </section>
+
+  </div>
+ </main>
+</div>
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171717">
+<title>Acústica Atos | Gestão Empresarial</title>
+
+<style>
+:root {
+  --orange:#f07824;
+  --black:#171717;
+  --panel:#222;
+  --background:#f4f4f4;
+  --white:#fff;
+  --gray:#888;
+  --green:#16875b;
+  --red:#d74747;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:var(--background);color:#222}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+.primary-btn{background:var(--orange);color:#171717;border:0;border-radius:7px;padding:12px 17px;font-weight:bold}
+.secondary-btn{background:#eee;border:0;border-radius:7px;padding:11px 15px}
+.danger-btn{background:#ffe2e2;color:#b52b2b;border:0;border-radius:7px;padding:8px 11px}
+.small-btn{padding:7px 10px;font-size:12px}
+.muted{color:var(--gray);font-size:12px}
+.orange{color:var(--orange)}
+.green{color:var(--green)}
+.red{color:var(--red)}
+#loginScreen{min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--black);padding:20px}
+.login-card{background:#242424;padding:40px;width:100%;max-width:410px;border-radius:16px;color:white;box-shadow:0 15px 50px #0008}
+.logo{text-align:center;margin-bottom:30px}
+.logo-mark{background:var(--orange);color:var(--black);width:55px;height:55px;display:grid;place-items:center;border-radius:12px;margin:0 auto 12px;font-size:27px;font-weight:bold}
+.logo h1{color:var(--orange);font-size:26px;letter-spacing:2px}
+.logo p{color:#aaa;font-size:11px;margin-top:7px}
+.login-card label{display:block;margin:16px 0 7px;font-size:13px}
+.login-card input{width:100%;padding:13px;background:#333;border:1px solid #444;color:white;border-radius:7px}
+.login-card .primary-btn{width:100%;margin-top:23px}
+#loginMessage{color:#ff9b80;font-size:13px;margin-top:15px}
+#app{display:flex;min-height:100vh}
+.sidebar{width:245px;background:var(--black);color:white;padding:25px 15px;flex-shrink:0}
+.sidebar-logo{padding:5px 12px 25px}
+.sidebar-logo h2{color:var(--orange);font-size:20px;letter-spacing:1px}
+.sidebar-logo p{font-size:10px;color:#999;margin-top:5px}
+.menu-label{font-size:10px;color:#777;padding:15px 12px 8px;text-transform:uppercase;letter-spacing:1px}
+.nav-btn{display:block;width:100%;text-align:left;border:0;background:transparent;color:#bbb;padding:12px;border-radius:7px;margin:3px 0;font-size:14px}
+.nav-btn:hover,.nav-btn.active{background:#34271f;color:var(--orange)}
+.logout{color:#ff9671;margin-top:25px}
+.main{flex:1;min-width:0}
+.topbar{background:white;height:70px;display:flex;justify-content:space-between;align-items:center;padding:0 30px;border-bottom:1px solid #eee}
+.topbar span{font-size:13px;color:#777}
+.user-info{display:flex;gap:12px;align-items:center;font-size:13px}
+.avatar{width:35px;height:35px;border-radius:50%;background:#fce4d2;color:#a64c13;display:grid;place-items:center;font-weight:bold}
+.content{padding:30px;max-width:1600px;margin:auto}
+.page{display:none}
+.page.active{display:block}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px;flex-wrap:wrap}
+.page-heading h1{font-size:25px}
+.page-heading p{color:var(--gray);font-size:13px;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:17px;margin-bottom:25px}
+.stat-card{background:white;padding:22px;border-radius:10px;border:1px solid #eee;border-left:4px solid var(--orange)}
+.stat-card p{color:#777;font-size:12px}
+.stat-card h2{font-size:23px;margin-top:13px;overflow-wrap:anywhere}
+.panel{background:white;padding:23px;border-radius:10px;border:1px solid #eee;margin-bottom:20px}
+.panel h3{margin-bottom:18px;font-size:16px}
+.grid-two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:550px}
+th{text-align:left;padding:13px;color:#777;background:#f8f8f8;font-weight:600}
+td{padding:13px;border-bottom:1px solid #eee;vertical-align:middle}
+.empty{text-align:center;padding:28px;color:#999}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field label{display:block;font-size:12px;color:#666;margin-bottom:7px}
+.field input,.field select{width:100%;padding:12px;border:1px solid #ddd;border-radius:7px;background:white}
+.form-actions{display:flex;justify-content:flex-end;margin-top:20px;gap:10px;flex-wrap:wrap}
+.status{padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold;display:inline-block}
+.valid{background:#e0f4e9;color:#16804e}
+.warning{background:#fff0d5;color:#9b6500}
+.expired{background:#ffe2e2;color:#bc3333}
+.progress{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:12px 0 8px}
+.progress-fill{height:100%;background:var(--orange);border-radius:20px}
+.small-text{color:#888;font-size:12px}
+.alert{background:#fff3e8;color:#98490e;border-left:4px solid var(--orange);padding:14px;border-radius:6px;font-size:13px;margin-bottom:20px}
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin-bottom:18px}
+.filters .field{min-width:150px;flex:1}
+.filters input,.filters select{width:100%;padding:10px;border:1px solid #ddd;border-radius:7px;background:white}
+.material-line{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:9px;align-items:end;margin-bottom:10px}
+.material-line input,.material-line select{width:100%;padding:10px;border:1px solid #ddd;border-radius:7px}
+.total-box{background:#fff5ec;border:1px solid #f5d1b6;padding:17px;border-radius:8px;text-align:right;margin-top:15px}
+.total-box strong{font-size:24px;color:#bd5a13}
+.report-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.report-tab{padding:10px 15px;border:1px solid #ddd;border-radius:7px;background:white}
+.report-tab.active{background:#34271f;color:var(--orange);border-color:#34271f}
+.report-card{background:#fafafa;border:1px solid #eee;padding:15px;border-radius:8px}
+.report-card p{font-size:12px;color:#777}
+.report-card strong{display:block;font-size:20px;margin-top:8px}
+.item-list{margin:12px 0}
+.item-list li{margin:6px 0;font-size:13px}
+@media(max-width:1000px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+ #app{display:block}
+ .sidebar{width:100%;padding:12px}
+ .sidebar-logo{padding:8px}
+ .sidebar nav{display:flex;overflow-x:auto;gap:5px}
+ .menu-label{display:none}
+ .nav-btn{width:auto;white-space:nowrap;padding:10px}
+ .logout{margin:0}
+ .topbar{padding:0 15px;height:58px}
+ .content{padding:18px 13px}
+ .stats{grid-template-columns:1fr 1fr;gap:9px}
+ .stat-card{padding:14px}
+ .stat-card h2{font-size:17px}
+ .grid-two,.form-grid{grid-template-columns:1fr}
+ .panel{padding:15px}
+ .material-line{grid-template-columns:1fr 1fr}
+ .material-line .material-name{grid-column:1/-1}
+}
+@media print{
+ body{background:white}
+ .sidebar,.topbar,.no-print,#loginScreen{display:none!important}
+ #app{display:block}
+ .main,.content{padding:0;margin:0;max-width:none}
+ .page{display:none!important}
+ #reports{display:block!important}
+ #reports .panel{border:0;box-shadow:none}
+ #reportOutput{display:block!important}
+ .report-card{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<section id="accessLoading" style="min-height:100vh;display:grid;place-items:center;background:#171717;color:white;font-family:Arial,sans-serif;padding:24px;text-align:center"><div><h2 style="color:#f07824">ACÚSTICA ATOS</h2><p id="accessMessage" style="margin-top:12px">Verificando suas permissões...</p></div></section>
+
+<div id="app" class="hidden">
+ <aside class="sidebar">
+  <div class="sidebar-logo">
+   <h2>ACÚSTICA ATOS</h2>
+   <p>GESTÃO EMPRESARIAL</p>
+  </div>
+  <nav>
+   <div class="menu-label">Principal</div>
+   <button class="nav-btn active" data-page="dashboard">▦ Dashboard</button>
+   <button class="nav-btn" data-page="quotes">▤ Orçamentos</button>
+   <button class="nav-btn" data-page="works">▣ Obras</button>
+   <button class="nav-btn" data-page="materials">▧ Tabela de preços</button>
+   <div class="menu-label">Financeiro</div>
+   <button class="nav-btn" data-page="finance">▰ Financeiro</button>
+   <button class="nav-btn" data-page="expenses">▤ Extrato de despesas</button>
+   <div class="menu-label">Empresa</div>
+   <button class="nav-btn" data-page="suppliers">♙ Fornecedores</button>
+   <button class="nav-btn" data-page="reports">▥ Relatórios</button>
+   <button class="nav-btn logout" id="logoutBtn">↪ Sair do sistema</button>
+  </nav>
+ </aside>
+
+ <main class="main">
+  <header class="topbar">
+   <span>Acústica Atos / Gestão</span>
+   <div class="user-info">
+    <div class="avatar">A</div>
+    <span id="userEmail">Usuário</span>
+   </div>
+  </header>
+
+  <div class="content">
+
+   <section class="page active" id="dashboard">
+    <div class="page-heading">
+     <div><h1>Visão geral</h1><p>Bem-vindo ao painel de gestão da Acústica Atos.</p></div>
+    </div>
+    <div id="alerts"></div>
+    <div class="stats">
+     <div class="stat-card"><p>Obras cadastradas</p><h2 id="totalWorks">0</h2></div>
+     <div class="stat-card"><p>Orçamentos vencidos</p><h2 id="expiredQuotes">0</h2></div>
+     <div class="stat-card"><p>Total de despesas</p><h2 id="totalExpenses">R$ 0,00</h2></div>
+          <div class="stat-card"><p>Saldo disponível</p><h2 id="totalBalance">R$ 0,00</h2></div>
+    </div>
+    <div class="grid-two">
+     <div class="panel"><h3>Obras e saldo disponível</h3><div id="dashboardWorks" class="empty">Nenhuma obra cadastrada.</div></div>
+     <div class="panel"><h3>Últimas despesas</h3><div id="dashboardExpenses" class="empty">Nenhuma despesa lançada.</div></div>
+    </div>
+   </section>
+
+   <section class="page" id="quotes">
+    <div class="page-heading"><div><h1>Orçamentos</h1><p>Monte propostas com materiais da sua tabela de preços.</p></div></div>
+    <div class="panel">
+     <h3>Novo orçamento</h3>
+     <form id="quoteForm">
+      <div class="form-grid">
+       <div class="field"><label>Número do orçamento</label><input id="quoteNumber" required placeholder="Ex: 1025"></div>
+       <div class="field"><label>Cliente / Obra</label><input id="quoteClient" required placeholder="Nome do cliente"></div>
+       <div class="field"><label>Data de criação</label><input id="quoteDate" type="date" required></div>
+       <div class="field"><label>Validade (dias)</label><input id="quoteValidity" type="number" min="1" value="15" required></div>
+      </div>
+      <div style="margin-top:24px">
+       <h3>Materiais do orçamento</h3>
+       <div id="quoteItems"></div>
+       <button type="button" class="secondary-btn" id="addQuoteItem">+ Adicionar material</button>
+      </div>
+      <div class="field" style="margin-top:18px">
+       <label>Observações</label>
+       <input id="quoteNotes" placeholder="Informações adicionais (opcional)">
+      </div>
+      <div class="total-box">
+       <p>Total do orçamento</p>
+       <strong id="quoteGrandTotal">R$ 0,00</strong>
+      </div>
+      <div class="form-actions"><button class="primary-btn" type="submit">Cadastrar orçamento</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <h3>Lista de orçamentos</h3>
+     <div class="table-wrap"><table>
+      <thead><tr><th>Número</th><th>Cliente</th><th>Criação</th><th>Validade</th><th>Valor</th><th>Status</th></tr></thead>
+      <tbody id="quotesTable"></tbody>
+     </table></div>
+    </div>
+   </section>
+
+   <section class="page" id="works">
+    <div class="page-heading"><div><h1>Gestão de obras</h1><p>Cadastre suas obras e defina os limites financeiros.</p></div></div>
+    <div class="panel">
+     <h3>Cadastrar nova obra</h3>
+     <form id="workForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome da obra</label><input id="workName" required placeholder="Ex: Obra do Renato"></div>
+       <div class="field"><label>Cliente</label><input id="workClient" required placeholder="Nome do cliente"></div>
+       <div class="field"><label>Limite financeiro (R$)</label><input id="workLimit" type="number" min="0.01" step="0.01" required></div>
+       <div class="field"><label>Data de início</label><input id="workDate" type="date" required></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar obra</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Obras cadastradas</h3><div id="worksList" class="empty">Nenhuma obra cadastrada.</div></div>
+   </section>
+
+   <section class="page" id="materials">
+    <div class="page-heading"><div><h1>Tabela de preços</h1><p>Cadastre e atualize os preços dos materiais da empresa.</p></div></div>
+    <div class="panel">
+     <h3>Cadastrar material</h3>
+     <form id="materialForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome do material</label><input id="materialName" required placeholder="Ex: Lã de vidro"></div>
+       <div class="field"><label>Categoria</label><input id="materialCategory" placeholder="Ex: Isolamento acústico"></div>
+       <div class="field"><label>Unidade de medida</label>
+        <select id="materialUnit" required>
+         <option value="unidade">Unidade</option><option value="m²">m²</option><option value="m">Metro</option><option value="m³">m³</option><option value="placa">Placa</option><option value="barra">Barra</option><option value="rolo">Rolo</option><option value="kg">Kg</option><option value="litro">Litro</option><option value="caixa">Caixa</option><option value="pacote">Pacote</option><option value="par">Par</option>
+        </select>
+       </div>
+       <div class="field"><label>Preço unitário (R$)</label><input id="materialPrice" type="number" min="0" step="0.01" required placeholder="0,00"></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar material</button></div>
+     </form>
+    </div>
+    <div class="panel">
+     <div class="page-heading" style="margin-bottom:15px">
+      <h3 style="margin:0">Materiais cadastrados</h3>
+      <div class="field"><input id="materialSearch" placeholder="Pesquisar material..."></div>
+     </div>
+     <div class="table-wrap"><table>
+      <thead><tr><th>Material</th><th>Categoria</th><th>Unidade</th><th>Preço atual</th><th>Ações</th></tr></thead>
+      <tbody id="materialsTable"></tbody>
+     </table></div>
+    </div>
+   </section>
+
+   <section class="page" id="finance">
+    <div class="page-heading"><div><h1>Controle financeiro</h1><p>Acompanhe os limites e os saldos das obras.</p></div></div>
+    <div class="panel"><h3>Distribuição dos limites financeiros</h3><div id="financeList" class="empty">Cadastre uma obra para começar.</div></div>
+   </section>
+
+   <section class="page" id="expenses">
+    <div class="page-heading"><div><h1>Extrato de despesas</h1><p>Registre todas as compras e pagamentos das obras.</p></div></div>
+    <div class="panel">
+     <h3>Lançar nova despesa</h3>
+     <form id="expenseForm">
+      <div class="form-grid">
+       <div class="field"><label>Obra</label><select id="expenseWork" required><option value="">Selecione uma obra</option></select></div>
+       <div class="field"><label>Descrição da compra</label><input id="expenseDescription" required placeholder="Ex: Compra de materiais"></div>
+       <div class="field"><label>Fornecedor</label><input id="expenseSupplier" placeholder="Nome do fornecedor"></div>
+       <div class="field"><label>Data da compra</label><input id="expenseDate" type="date" required></div>
+       <div class="field"><label>Valor (R$)</label><input id="expenseValue" type="number" min="0.01" step="0.01" required></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Registrar despesa</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Histórico de despesas</h3><div class="table-wrap"><table>
+     <thead><tr><th>Data</th><th>Obra</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th></tr></thead>
+     <tbody id="expensesTable"></tbody>
+    </table></div></div>
+   </section>
+
+   <section class="page" id="suppliers">
+    <div class="page-heading"><div><h1>Fornecedores</h1><p>Cadastro e organização dos seus fornecedores.</p></div></div>
+    <div class="panel">
+     <h3>Novo fornecedor</h3>
+     <form id="supplierForm">
+      <div class="form-grid">
+       <div class="field"><label>Nome do fornecedor</label><input id="supplierName" required></div>
+       <div class="field"><label>Telefone / WhatsApp</label><input id="supplierPhone"></div>
+       <div class="field"><label>E-mail</label><input id="supplierEmail" type="email"></div>
+      </div>
+      <div class="form-actions"><button class="primary-btn">Cadastrar fornecedor</button></div>
+     </form>
+    </div>
+    <div class="panel"><h3>Fornecedores cadastrados</h3><div id="suppliersList" class="empty">Nenhum fornecedor cadastrado.</div></div>
+   </section>
+
+   <section class="page" id="reports">
+    <div class="page-heading"><div><h1>Relatórios</h1><p>Relatórios financeiros e comerciais da Acústica Atos.</p></div></div>
+    <div class="panel no-print">
+     <h3>Filtros do relatório</h3>
+     <div class="filters">
+      <div class="field"><label>Data inicial</label><input id="reportStart" type="date"></div>
+      <div class="field"><label>Data final</label><input id="reportEnd" type="date"></div>
+      <div class="field"><label>Obra</label><select id="reportWork"><option value="">Todas as obras</option></select></div>
+      <div class="field"><label>Tipo de relatório</label>
+       <select id="reportType">
+        <option value="general">Relatório geral</option>
+        <option value="works">Relatório por obras</option>
+        <option value="quotes">Relatório por orçamentos</option>
+       </select>
+      </div>
+     </div>
+     <div class="form-actions">
+      <button class="secondary-btn" id="clearReportFilters">Limpar filtros</button>
+      <button class="primary-btn" id="refreshReport">Gerar relatório</button>
+      <button class="primary-btn" id="exportReport">Exportar Excel / CSV</button>
+      <button class="secondary-btn" id="printReport">Salvar PDF / Imprimir</button>
+     </div>
+    </div>
+    <div class="panel" id="reportOutput">
+     <h3 id="reportTitle">Relatório geral</h3>
+     <p class="muted" id="reportPeriod"></p>
+     <div id="reportSummary" style="margin-top:18px"></div>
+     <div id="reportDetails" style="margin-top:22px"></div>
+    </div>
+   </section>
+
+  </div>
+ </main>
+</div>
+
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {
+ getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {
+ getFirestore, collection, addDoc, onSnapshot, serverTimestamp,
+ updateDoc, deleteDoc, doc, getDocs, getDoc, query, where
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+  /* FIREBASE */
+const firebaseConfig = {
+ apiKey: "AIzaSyCkxHfYzda0YMtbQDebKQVZ-QFtJENxz1w",
+ authDomain: "acustica-atos.firebaseapp.com",
+ projectId: "acustica-atos",
+ storageBucket: "acustica-atos.firebasestorage.app",
+ messagingSenderId: "216591364169",
+ appId: "1:216591364169:web:99ac5b01371d605d1b4f98",
+ measurementId: "G-X9BDPNTW6N"
+};
+
+const appFirebase = initializeApp(firebaseConfig);
+const auth = getAuth(appFirebase);
+const db = getFirestore(appFirebase);
+
+let works = [], quotes = [], expenses = [], suppliers = [], materials = [];
+let unsubscribers = [];
+let currentReport = null;
+
+const $ = id => document.getElementById(id);
+const money = value => Number(value || 0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const today = () => {
+ const d = new Date();
+ return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+};
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g,c=>({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+const formatDate = value => {
+ if(!value)return "-";
+ const [y,m,d]=value.split("-");
+ return `${d}/${m}/${y}`;
+};
+const sum = (arr,fn) => arr.reduce((s,item)=>s+Number(fn(item)||0),0);
+
+["quoteDate","workDate","expenseDate"].forEach(id=>$(id).value=today());
+
+
+/* ACESSO E PERMISSÕES */
+$("logoutBtn").addEventListener("click",async()=>{
+ await signOut(auth);
+ window.location.href="./index.html";
+});
+
+onAuthStateChanged(auth,async user=>{
+ if(!user) {
+  window.location.href="./index.html";
+  return;
+ }
+ try {
+  const permissionRef=doc(db,"users",user.uid);
+  const permissionSnap=await getDoc(permissionRef);
+  if(!permissionSnap.exists()) {
+   $("accessMessage").textContent="Seu usuário ainda não possui permissões cadastradas. Fale com o administrador.";
+   await signOut(auth);
+   return;
+  }
+  const permission=permissionSnap.data();
+  const allowed=permission.active===true && Array.isArray(permission.companies) && permission.companies.includes("atos");
+  if(!allowed) {
+   $("accessMessage").textContent="Você não tem permissão para acessar a Acústica Atos.";
+   await signOut(auth);
+   return;
+  }
+  $("accessLoading").style.display="none";
+  $("app").classList.remove("hidden");
+  $("userEmail").textContent=user.email||"Usuário";
+  startDatabase();
+ } catch(error) {
+  console.error("ERRO AO VERIFICAR PERMISSÕES:",error);
+  $("accessMessage").textContent="Não foi possível verificar suas permissões. Confira as regras do Firestore e tente novamente.";
+ }
+});
+
+/* BANCO DE DADOS */
+function startDatabase() {
+ unsubscribers.forEach(fn=>fn());
+ startCategoryDatabase();
+ unsubscribers=[];
+ ["works","quotes","expenses","suppliers","materials"].forEach(name=>{
+  const unsub=onSnapshot(query(collection(db,name),where("companyId","==","atos")),snapshot=>{
+   const data=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+   if(name==="works")works=data;
+   if(name==="quotes")quotes=data;
+   if(name==="expenses")expenses=data;
+   if(name==="suppliers")suppliers=data;
+   if(name==="materials")materials=data;
+   renderAll();
+  },error=>{
+   console.error(error);
+   alert("Erro ao carregar "+name+". Confira as regras do Firestore.");
+  });
+  unsubscribers.push(unsub);
+ });
+}
+
+async function saveRecord(table,data) {
+ try {
+  await addDoc(collection(db,table),{...data,companyId:"atos",createdAt:serverTimestamp()});
+  return true;
+ } catch(error) {
+  console.error(error);
+  alert("Não foi possível salvar. Confira a conexão e as regras do Firebase.");
+  return false;
+ }
+}
+
+async function updateRecord(table,id,data) {
+ try {
+  await updateDoc(doc(db,table,id),{...data,companyId:"atos"});
+  return true;
+ } catch(error) {
+  console.error(error);
+  alert("Não foi possível atualizar o registro.");
+  return false;
+ }
+}
+
+async function deleteRecord(table,id) {
+ try {
+  await deleteDoc(doc(db,table,id));
+  return true;
+ } catch(error) {
+  console.error(error);
+  alert("Não foi possível excluir o registro.");
+  return false;
+ }
+}
+
+/* NAVEGAÇÃO */
+document.querySelectorAll(".nav-btn[data-page]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  document.querySelectorAll(".nav-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  button.classList.add("active");
+  $(button.dataset.page).classList.add("active");
+ });
+});
+
+/* OBRAS */
+$("workForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const limit=Number($("workLimit").value);
+ if(limit<=0){alert("O limite precisa ser maior que zero.");return;}
+ const ok=await saveRecord("works",{
+  name:$("workName").value.trim(),
+  client:$("workClient").value.trim(),
+  limit,
+  date:$("workDate").value,
+  status:"andamento"
+ });
+ if(ok)e.target.reset();
+ $("workDate").value=today();
+});
+
+async function editWork(id) {
+ const w=works.find(x=>x.id===id);
+ if(!w)return;
+
+ const name=prompt("Nome da obra:",w.name||"");
+ if(name===null)return;
+ const client=prompt("Cliente:",w.client||"");
+ if(client===null)return;
+ const limitText=prompt("Limite financeiro:",String(w.limit||0));
+ if(limitText===null)return;
+ const date=prompt("Data de início (AAAA-MM-DD):",w.date||today());
+ if(date===null)return;
+
+ const limit=Number(limitText.replace(",","."));
+ if(!name.trim()||!client.trim()||!Number.isFinite(limit)||limit<=0) {
+  alert("Confira os dados informados.");
+  return;
+ }
+
+ await updateRecord("works",id,{
+  name:name.trim(),client:client.trim(),limit,date
+ });
+}
+
+async function toggleWorkStatus(id) {
+ const w=works.find(x=>x.id===id);
+ if(!w)return;
+ const completed=w.status!=="concluida";
+ const message=completed
+  ?`Marcar a obra "${w.name}" como concluída?`
+  :`Reabrir a obra "${w.name}"?`;
+ if(!confirm(message))return;
+ await updateRecord("works",id,{status:completed?"concluida":"andamento"});
+}
+
+async function deleteWork(id) {
+ const w=works.find(x=>x.id===id);
+ if(!w)return;
+
+ const linked=expenses.filter(e=>e.workId===id);
+ const message=`Excluir a obra "${w.name}"?\n\nTambém serão excluídas ${linked.length} despesa(s) vinculada(s).\n\nEssa ação não poderá ser desfeita.`;
+ if(!confirm(message))return;
+
+ try {
+  const snapshot=await getDocs(query(collection(db,"expenses"),where("companyId","==","atos"),where("workId","==",id)));
+  for(const expenseDoc of snapshot.docs) {
+   await deleteDoc(doc(db,"expenses",expenseDoc.id));
+  }
+  await deleteDoc(doc(db,"works",id));
+  alert("Obra e despesas vinculadas excluídas.");
+ } catch(error) {
+  console.error(error);
+  alert("Ocorreu um erro durante a exclusão. Confira o banco de dados.");
+ }
+}
+
+/* MATERIAIS */
+$("materialForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const price=Number($("materialPrice").value);
+ if(price<0||!Number.isFinite(price)){alert("Informe um preço válido.");return;}
+
+ const ok=await saveRecord("materials",{
+  name:$("materialName").value.trim(),
+  category:$("materialCategory").value.trim(),
+  unit:$("materialUnit").value,
+  price
+ });
+ if(ok)e.target.reset();
+});
+
+$("materialSearch").addEventListener("input",renderMaterials);
+
+async function editMaterial(id) {
+ const m=materials.find(x=>x.id===id);
+ if(!m)return;
+
+ const name=prompt("Nome do material:",m.name||"");
+ if(name===null)return;
+ const priceText=prompt("Preço unitário:",String(m.price??0));
+ if(priceText===null)return;
+ const category=prompt("Categoria:",m.category||"");
+ if(category===null)return;
+ const unit=prompt("Unidade de medida:",m.unit||"unidade");
+ if(unit===null)return;
+
+ const price=Number(priceText.replace(",","."));
+ if(!name.trim()||!Number.isFinite(price)||price<0) {
+  alert("Nome ou preço inválido.");
+  return;
+ }
+ await updateRecord("materials",id,{
+  name:name.trim(),price,category:category.trim(),unit:unit.trim()
+ });
+}
+
+async function deleteMaterial(id) {
+ const m=materials.find(x=>x.id===id);
+ if(!m||!confirm(`Excluir "${m.name}" da tabela de preços? Os orçamentos antigos manterão os preços registrados.`))return;
+ await deleteRecord("materials",id);
+}
+  /* ORÇAMENTOS */
+function addQuoteLine(item=null) {
+ const line=document.createElement("div");
+ line.className="material-line";
+ line.innerHTML=`
+  <div class="field material-name">
+   <label>Material</label>
+   <select class="quote-material">
+    <option value="">Selecione um material</option>
+    ${materials.map(m=>`<option value="${m.id}">${escapeHTML(m.name)} — ${money(m.price)}/${escapeHTML(m.unit||"unidade")}</option>`).join("")}
+   </select>
+  </div>
+  <div class="field"><label>Quantidade</label><input class="quote-quantity" type="number" min="0.001" step="0.001" value="${item?.quantity??1}"></div>
+  <div class="field"><label>Preço unitário</label><input class="quote-price" type="number" min="0" step="0.01" value="${item?.unitPrice??""}"></div>
+  <div class="field"><label>Subtotal</label><input class="quote-subtotal" readonly value="R$ 0,00"></div>
+  <button type="button" class="danger-btn remove-line">X</button>
+ `;
+ $("quoteItems").appendChild(line);
+
+ const select=line.querySelector(".quote-material");
+ const priceInput=line.querySelector(".quote-price");
+
+ if(item?.materialId && materials.some(m=>m.id===item.materialId)) {
+  select.value=item.materialId;
+ }
+
+ select.addEventListener("change",()=>{
+  const m=materials.find(x=>x.id===select.value);
+  priceInput.value=m?Number(m.price||0).toFixed(2):"";
+  calculateQuoteTotal();
+ });
+
+ line.querySelector(".quote-quantity").addEventListener("input",calculateQuoteTotal);
+ priceInput.addEventListener("input",calculateQuoteTotal);
+ line.querySelector(".remove-line").addEventListener("click",()=>{
+  line.remove();
+  calculateQuoteTotal();
+ });
+ calculateQuoteTotal();
+}
+
+function calculateQuoteTotal() {
+ let total=0;
+ document.querySelectorAll(".material-line").forEach(line=>{
+  const qty=Number(line.querySelector(".quote-quantity").value||0);
+  const price=Number(line.querySelector(".quote-price").value||0);
+  const subtotal=qty*price;
+  line.querySelector(".quote-subtotal").value=money(subtotal);
+  total+=subtotal;
+ });
+ $("quoteGrandTotal").textContent=money(total);
+ return total;
+}
+
+$("addQuoteItem").addEventListener("click",()=>addQuoteLine());
+
+function collectQuoteItems() {
+ const lines=[...document.querySelectorAll(".material-line")];
+ if(!lines.length) {
+  alert("Adicione pelo menos um material.");
+  return null;
+ }
+
+ const items=[];
+ for(const line of lines) {
+  const materialId=line.querySelector(".quote-material").value;
+  const material=materials.find(m=>m.id===materialId);
+  const quantity=Number(line.querySelector(".quote-quantity").value);
+  const unitPrice=Number(line.querySelector(".quote-price").value);
+
+  if(!material||quantity<=0||!Number.isFinite(unitPrice)||unitPrice<0) {
+   alert("Confira os materiais, quantidades e preços.");
+   return null;
+  }
+
+  items.push({
+   materialId:material.id,
+   name:material.name,
+   unit:material.unit||"unidade",
+   quantity,
+   unitPrice,
+   subtotal:quantity*unitPrice
+  });
+ }
+ return items;
+}
+
+$("quoteForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const items=collectQuoteItems();
+ if(!items)return;
+
+ const validity=Number($("quoteValidity").value);
+ if(validity<1){alert("A validade deve ser de pelo menos um dia.");return;}
+
+ const total=sum(items,i=>i.subtotal);
+ const ok=await saveRecord("quotes",{
+  number:$("quoteNumber").value.trim(),
+  client:$("quoteClient").value.trim(),
+  date:$("quoteDate").value,
+  validity,
+  value:total,
+  items,
+  notes:$("quoteNotes").value.trim()
+ });
+
+ if(ok) {
+  e.target.reset();
+  $("quoteDate").value=today();
+  $("quoteValidity").value=15;
+  $("quoteItems").innerHTML="";
+  addQuoteLine();
+ }
+});
+
+async function editQuote(id) {
+ const q=quotes.find(x=>x.id===id);
+ if(!q)return;
+
+ const number=prompt("Número do orçamento:",q.number||"");
+ if(number===null)return;
+ const client=prompt("Cliente / Obra:",q.client||"");
+ if(client===null)return;
+ const date=prompt("Data de criação (AAAA-MM-DD):",q.date||today());
+ if(date===null)return;
+ const validityText=prompt("Validade em dias:",String(q.validity||15));
+ if(validityText===null)return;
+ const notes=prompt("Observações:",q.notes||"");
+ if(notes===null)return;
+
+ const validity=Number(validityText);
+ if(!number.trim()||!client.trim()||validity<1||!Number.isFinite(validity)) {
+  alert("Confira os dados do orçamento.");
+  return;
+ }
+
+ const oldItems=q.items||[];
+ const items=[];
+ for(let i=0;i<oldItems.length;i++) {
+  const item=oldItems[i];
+  const quantityText=prompt(
+   `Quantidade de "${item.name}" (${i+1}/${oldItems.length}):`,
+   String(item.quantity)
+  );
+  if(quantityText===null)return;
+
+  const priceText=prompt(
+   `Preço unitário de "${item.name}":`,
+   String(item.unitPrice)
+  );
+  if(priceText===null)return;
+
+  const quantity=Number(quantityText.replace(",","."));
+  const unitPrice=Number(priceText.replace(",","."));
+
+  if(quantity<=0||!Number.isFinite(quantity)||unitPrice<0||!Number.isFinite(unitPrice)) {
+   alert("Quantidade ou preço inválido.");
+   return;
+  }
+
+  items.push({...item,quantity,unitPrice,subtotal:quantity*unitPrice});
+ }
+
+ const value=sum(items,i=>i.subtotal);
+ await updateRecord("quotes",id,{
+  number:number.trim(),client:client.trim(),date,validity,notes:notes.trim(),items,value
+ });
+}
+
+async function deleteQuote(id) {
+ const q=quotes.find(x=>x.id===id);
+ if(!q||!confirm(`Excluir o orçamento ${q.number} de ${q.client}?`))return;
+ await deleteRecord("quotes",id);
+}
+
+/* DESPESAS */
+$("expenseForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const work=works.find(w=>w.id===$("expenseWork").value);
+ const value=Number($("expenseValue").value);
+ if(!work){alert("Selecione uma obra.");return;}
+ if(value<=0){alert("Informe um valor válido.");return;}
+
+ const ok=await saveRecord("expenses",{
+  workId:work.id,
+  workName:work.name,
+  description:$("expenseDescription").value.trim(),
+  supplier:$("expenseSupplier").value.trim(),
+  date:$("expenseDate").value,
+  value
+ });
+ if(ok)e.target.reset();
+ $("expenseDate").value=today();
+});
+
+async function editExpense(id) {
+ const e=expenses.find(x=>x.id===id);
+ if(!e)return;
+
+ const workId=prompt(
+  "ID da obra (para manter a obra atual, deixe como está):",
+  e.workId||""
+ );
+ if(workId===null)return;
+
+ const work=works.find(w=>w.id===workId.trim());
+ if(!work){alert("Não encontrei uma obra com esse ID.");return;}
+
+ const description=prompt("Descrição:",e.description||"");
+ if(description===null)return;
+ const supplier=prompt("Fornecedor:",e.supplier||"");
+ if(supplier===null)return;
+ const date=prompt("Data da compra (AAAA-MM-DD):",e.date||today());
+ if(date===null)return;
+ const valueText=prompt("Valor:",String(e.value||0));
+ if(valueText===null)return;
+
+ const value=Number(valueText.replace(",","."));
+ if(!description.trim()||!Number.isFinite(value)||value<=0) {
+  alert("Confira a descrição e o valor.");
+  return;
+ }
+
+ await updateRecord("expenses",id,{
+  workId:work.id,workName:work.name,
+  description:description.trim(),supplier:supplier.trim(),date,value
+ });
+}
+
+async function deleteExpense(id) {
+ const e=expenses.find(x=>x.id===id);
+ if(!e||!confirm(`Excluir a despesa "${e.description}" no valor de ${money(e.value)}?`))return;
+ await deleteRecord("expenses",id);
+}
+
+/* FORNECEDORES */
+$("supplierForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const ok=await saveRecord("suppliers",{
+  name:$("supplierName").value.trim(),
+  phone:$("supplierPhone").value.trim(),
+  email:$("supplierEmail").value.trim()
+ });
+ if(ok)e.target.reset();
+});
+
+/* CÁLCULOS */
+function spent(workId) {
+ return sum(expenses.filter(e=>e.workId===workId),e=>e.value);
+}
+function remaining(work) {
+ return Number(work.limit||0)-spent(work.id);
+}
+function quoteDeadline(quote) {
+ const date=new Date((quote.date||today())+"T00:00:00");
+ date.setDate(date.getDate()+Number(quote.validity||15));
+ return date;
+}
+function quoteStatus(quote) {
+ const days=Math.ceil((quoteDeadline(quote)-new Date(today()+"T00:00:00"))/86400000);
+ if(days<0)return{text:"Vencido",css:"expired"};
+ if(days<=3)return{text:"Próximo do vencimento",css:"warning"};
+ return{text:"Válido",css:"valid"};
+}
+
+/* RENDERIZAÇÃO */
+function renderAll() {
+ renderDashboard();
+ renderWorks();
+ renderQuotes();
+ renderExpenses();
+ renderFinance();
+ renderSuppliers();
+ renderMaterialsByCategory();
+ updateWorkSelect();
+ updateReportWorkSelect();
+ renderReport();
+ if(!$("quoteItems").children.length&&materials.length)addQuoteLine();
+}
+
+function renderDashboard() {
+ const totalSpent=sum(expenses,e=>e.value);
+ const balance=sum(works,w=>remaining(w));
+ const expired=quotes.filter(q=>quoteStatus(q).css==="expired").length;
+
+ $("totalWorks").textContent=works.length;
+ $("expiredQuotes").textContent=expired;
+ $("totalExpenses").textContent=money(totalSpent);
+ $("totalBalance").textContent=money(balance);
+
+ const alerts=quotes.filter(q=>quoteStatus(q).css!=="valid");
+ $("alerts").innerHTML=alerts.length
+  ?`<div class="alert">Você possui ${alerts.length} orçamento(s) vencido(s) ou próximo(s) do vencimento.</div>`:"";
+
+ $("dashboardWorks").innerHTML=works.length?works.map(w=>{
+  const pct=Number(w.limit)>0?spent(w.id)/Number(w.limit)*100:0;
+  return `<div style="margin-bottom:18px">
+   <b>${escapeHTML(w.name)}</b>
+   <p class="small-text">${money(remaining(w))} disponíveis de ${money(w.limit)}</p>
+   <div class="progress"><div class="progress-fill" style="width:${Math.max(0,Math.min(100,100-pct))}%"></div></div>
+  </div>`;
+ }).join(""):"Nenhuma obra cadastrada.";
+
+ $("dashboardExpenses").innerHTML=expenses.length
+  ?[...expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map(e=>
+   `<div style="padding:10px 0;border-bottom:1px solid #eee">
+    <b>${escapeHTML(e.description)}</b>
+    <p class="small-text">${escapeHTML(e.workName||"")}</p>
+    <strong class="red">${money(e.value)}</strong>
+   </div>`
+  ).join(""):"Nenhuma despesa lançada.";
+}
+   $("totalWorks").textContent=works.length;
+ $("expiredQuotes").textContent=expired;
+ $("totalExpenses").textContent=money(totalSpent);
+ $("totalBalance").textContent=money(balance);
+
+ const alerts=quotes.filter(q=>quoteStatus(q).css!=="valid");
+ $("alerts").innerHTML=alerts.length
+  ?`<div class="alert">Você possui ${alerts.length} orçamento(s) vencido(s) ou próximo(s) do vencimento.</div>`:"";
+
+ $("dashboardWorks").innerHTML=works.length?works.map(w=>{
+  const pct=Number(w.limit)>0?spent(w.id)/Number(w.limit)*100:0;
+  return `<div style="margin-bottom:18px">
+   <b>${escapeHTML(w.name)}</b>
+   <p class="small-text">${money(remaining(w))} disponíveis de ${money(w.limit)}</p>
+   <div class="progress"><div class="progress-fill" style="width:${Math.max(0,Math.min(100,100-pct))}%"></div></div>
+  </div>`;
+ }).join(""):"Nenhuma obra cadastrada.";
+
+ $("dashboardExpenses").innerHTML=expenses.length
+  ?[...expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map(e=>
+   `<div style="padding:10px 0;border-bottom:1px solid #eee">
+    <b>${escapeHTML(e.description)}</b>
+    <p class="small-text">${escapeHTML(e.workName||"")}</p>
+    <strong class="red">${money(e.value)}</strong>
+   </div>`
+  ).join(""):"Nenhuma despesa lançada.";
+}
+
+function renderWorks() {
+ $("worksList").innerHTML=works.length?works.map(w=>{
+  const spentValue=spent(w.id),balance=remaining(w);
+  const pct=Number(w.limit)>0?spentValue/Number(w.limit)*100:0;
+  const completed=w.status==="concluida";
+
+  return `<div class="panel" style="border-left:4px solid ${completed?"#16875b":"var(--orange)"}">
+   <h3>${escapeHTML(w.name)}
+    <span class="status ${completed?"valid":"warning"}">${completed?"Concluída":"Em andamento"}</span>
+   </h3>
+   <p class="small-text">Cliente: ${escapeHTML(w.client)}</p>
+   <p style="margin-top:12px">Início: ${formatDate(w.date)}</p>
+   <p>Limite: <b>${money(w.limit)}</b></p>
+   <p>Gasto: <b>${money(spentValue)}</b></p>
+   <p style="color:${balance<0?"red":"green"}">Disponível: <b>${money(balance)}</b></p>
+   <div class="progress"><div class="progress-fill" style="width:${Math.min(100,Math.max(0,pct))}%;background:${pct>100?"#d74747":"#f07824"}"></div></div>
+   <span class="small-text">${pct.toFixed(1)}% do limite utilizado</span>
+   <div class="form-actions">
+    <button class="secondary-btn small-btn" data-edit-work="${w.id}">Editar</button>
+    <button class="secondary-btn small-btn" data-toggle-work="${w.id}">${completed?"Reabrir obra":"Concluir obra"}</button>
+    <button class="danger-btn small-btn" data-delete-work="${w.id}">Excluir</button>
+   </div>
+  </div>`;
+ }).join(""):"Nenhuma obra cadastrada.";
+
+ document.querySelectorAll("[data-edit-work]").forEach(b=>b.onclick=()=>editWork(b.dataset.editWork));
+ document.querySelectorAll("[data-toggle-work]").forEach(b=>b.onclick=()=>toggleWorkStatus(b.dataset.toggleWork));
+ document.querySelectorAll("[data-delete-work]").forEach(b=>b.onclick=()=>deleteWork(b.dataset.deleteWork));
+}
+
+function renderQuotes() {
+ $("quotesTable").innerHTML=quotes.length?[...quotes].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(q=>{
+  const status=quoteStatus(q);
+  return `<tr>
+   <td>${escapeHTML(q.number)}</td>
+   <td>${escapeHTML(q.client)}</td>
+   <td>${formatDate(q.date)}</td>
+   <td>${quoteDeadline(q).toLocaleDateString("pt-BR")}</td>
+   <td>${money(q.value)}</td>
+   <td>
+    <span class="status ${status.css}">${status.text}</span>
+    <div style="display:flex;gap:5px;margin-top:7px">
+     <button class="secondary-btn small-btn" data-edit-quote="${q.id}">Editar</button>
+     <button class="danger-btn small-btn" data-delete-quote="${q.id}">Excluir</button>
+    </div>
+   </td>
+  </tr>`;
+ }).join(""):`<tr><td colspan="6" class="empty">Nenhum orçamento cadastrado.</td></tr>`;
+
+ document.querySelectorAll("[data-edit-quote]").forEach(b=>b.onclick=()=>editQuote(b.dataset.editQuote));
+ document.querySelectorAll("[data-delete-quote]").forEach(b=>b.onclick=()=>deleteQuote(b.dataset.deleteQuote));
+}
+
+function renderExpenses() {
+ $("expensesTable").innerHTML=expenses.length?[...expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(e=>
+  `<tr>
+   <td>${formatDate(e.date)}</td>
+   <td>${escapeHTML(e.workName||"")}</td>
+   <td>${escapeHTML(e.description)}</td>
+   <td>${escapeHTML(e.supplier||"-")}</td>
+   <td class="red"><b>${money(e.value)}</b>
+    <div style="display:flex;gap:5px;margin-top:7px">
+     <button class="secondary-btn small-btn" data-edit-expense="${e.id}">Editar</button>
+     <button class="danger-btn small-btn" data-delete-expense="${e.id}">Excluir</button>
+    </div>
+   </td>
+  </tr>`
+ ).join(""):`<tr><td colspan="5" class="empty">Nenhuma despesa cadastrada.</td></tr>`;
+
+ document.querySelectorAll("[data-edit-expense]").forEach(b=>b.onclick=()=>editExpense(b.dataset.editExpense));
+ document.querySelectorAll("[data-delete-expense]").forEach(b=>b.onclick=()=>deleteExpense(b.dataset.deleteExpense));
+}
+
+function renderFinance() {
+ $("financeList").innerHTML=works.length?works.map(w=>{
+  const expensesValue=spent(w.id),balance=remaining(w);
+  const percent=Number(w.limit)>0?expensesValue/Number(w.limit)*100:0;
+  return `<div style="margin-bottom:25px">
+   <h3>${escapeHTML(w.name)} ${w.status==="concluida"?"(Concluída)":""}</h3>
+   <div class="grid-two">
+    <p>Limite: <b>${money(w.limit)}</b></p>
+    <p>Gastos: <b>${money(expensesValue)}</b></p>
+   </div>
+   <div class="progress"><div class="progress-fill" style="width:${Math.min(100,Math.max(0,percent))}%;background:${balance<0?"#d74747":"#f07824"}"></div></div>
+   <b style="color:${balance<0?"#d74747":"#16875b"}">Saldo: ${money(balance)}</b>
+   <span class="small-text"> (${percent.toFixed(1)}% utilizado)</span>
+  </div>`;
+ }).join(""):"Cadastre uma obra para começar.";
+}
+
+function renderSuppliers() {
+ $("suppliersList").innerHTML=suppliers.length?suppliers.map(s=>
+  `<div style="padding:12px;border-bottom:1px solid #eee">
+   <b>${escapeHTML(s.name)}</b>
+   <p class="small-text">${escapeHTML(s.phone||"")} | ${escapeHTML(s.email||"")}</p>
+  </div>`
+ ).join(""):"Nenhum fornecedor cadastrado.";
+}
+
+function renderMaterials() {
+ const search=($("materialSearch").value||"").toLowerCase();
+ const filtered=materials.filter(m=>
+  `${m.name||""} ${m.category||""}`.toLowerCase().includes(search)
+ );
+
+ $("materialsTable").innerHTML=filtered.length?filtered.map(m=>
+  `<tr>
+   <td><b>${escapeHTML(m.name)}</b></td>
+   <td>${escapeHTML(m.category||"-")}</td>
+   <td>${escapeHTML(m.unit||"unidade")}</td>
+   <td><b>${money(m.price)}</b></td>
+   <td>
+    <button class="secondary-btn small-btn" data-edit-material="${m.id}">Editar</button>
+    <button class="danger-btn small-btn" data-delete-material="${m.id}">Excluir</button>
+   </td>
+  </tr>`
+ ).join(""):`<tr><td colspan="5" class="empty">Nenhum material encontrado.</td></tr>`;
+
+ document.querySelectorAll("[data-edit-material]").forEach(b=>b.onclick=()=>editMaterial(b.dataset.editMaterial));
+ document.querySelectorAll("[data-delete-material]").forEach(b=>b.onclick=()=>deleteMaterial(b.dataset.deleteMaterial));
+}
+
+function updateWorkSelect() {
+ const current=$("expenseWork").value;
+ $("expenseWork").innerHTML='<option value="">Selecione uma obra</option>'+
+  works.filter(w=>w.status!=="concluida").map(w=>
+   `<option value="${w.id}">${escapeHTML(w.name)}</option>`
+  ).join("");
+ if(works.some(w=>w.id===current&&w.status!=="concluida"))$("expenseWork").value=current;
+}
+
+function updateReportWorkSelect() {
+ const current=$("reportWork").value;
+ $("reportWork").innerHTML='<option value="">Todas as obras</option>'+
+  works.map(w=>`<option value="${w.id}">${escapeHTML(w.name)}</option>`).join("");
+ $("reportWork").value=current;
+}
+
+/* RELATÓRIOS */
+function inPeriod(date,start,end) {
+ if(!date)return true;
+ if(start&&date<start)return false;
+ if(end&&date>end)return false;
+ return true;
+}
+
+function reportData() {
+ const start=$("reportStart").value;
+ const end=$("reportEnd").value;
+ const workId=$("reportWork").value;
+ const type=$("reportType").value;
+ const filteredExpenses=expenses.filter(e=>
+  inPeriod(e.date,start,end)&&(!workId||e.workId===workId)
+ );
+ const filteredQuotes=quotes.filter(q=>inPeriod(q.date,start,end));
+ const filteredWorks=works.filter(w=>!workId||w.id===workId);
+ return {start,end,workId,type,filteredExpenses,filteredQuotes,filteredWorks};
+}
+
+function expenseReportTable(items) {
+ return `<div class="table-wrap"><table>
+  <thead><tr><th>Data</th><th>Obra</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th></tr></thead>
+  <tbody>
+   ${items.map(e=>`<tr>
+    <td>${formatDate(e.date)}</td>
+    <td>${escapeHTML(e.workName||"")}</td>
+    <td>${escapeHTML(e.description)}</td>
+    <td>${escapeHTML(e.supplier||"-")}</td>
+    <td>${money(e.value)}</td>
+   </tr>`).join("")||'<tr><td colspan="5" class="empty">Nenhuma despesa no período.</td></tr>'}
+  </tbody>
+ </table></div>`;
+}
+
+function renderReport() {
+ const d=reportData();
+ const totalExpenses=sum(d.filteredExpenses,e=>e.value);
+ const totalLimits=sum(d.filteredWorks,w=>w.limit);
+ const totalQuotes=sum(d.filteredQuotes,q=>q.value);
+ const expired=d.filteredQuotes.filter(q=>quoteStatus(q).css==="expired").length;
+ const valid=d.filteredQuotes.filter(q=>quoteStatus(q).css==="valid").length;
+ const warning=d.filteredQuotes.filter(q=>quoteStatus(q).css==="warning").length;
+
+ let title="",summary="",details="";
+
+ $("reportPeriod").textContent=
+  `Período: ${d.start?formatDate(d.start):"Desde o início"} até ${d.end?formatDate(d.end):"Hoje"}${d.workId?" | Obra: "+(works.find(w=>w.id===d.workId)?.name||""):""}`;
+
+ if(d.type==="general") {
+  title="Relatório geral";
+  summary=`
+   <div class="stats">
+    <div class="report-card"><p>Obras cadastradas</p><strong>${d.filteredWorks.length}</strong></div>
+    <div class="report-card"><p>Orçamentos emitidos</p><strong>${d.filteredQuotes.length}</strong></div>
+    <div class="report-card"><p>Valor dos orçamentos</p><strong>${money(totalQuotes)}</strong></div>
+    <div class="report-card"><p>Despesas registradas</p><strong>${money(totalExpenses)}</strong></div>
+    <div class="report-card"><p>Limites das obras</p><strong>${money(totalLimits)}</strong></div>
+    <div class="report-card"><p>Saldo dos limites</p><strong>${money(totalLimits-totalExpenses)}</strong></div>
+   </div>
+   <div class="grid-two">
+    <div class="report-card"><p>Orçamentos válidos</p><strong>${valid}</strong></div>
+    <div class="report-card"><p>Próximos do vencimento</p><strong>${warning}</strong></div>
+    <div class="report-card"><p>Orçamentos vencidos</p><strong>${expired}</strong></div>
+    <div class="report-card"><p>Fornecedores cadastrados</p><strong>${suppliers.length}</strong></div>
+   </div>`;
+
+  details=`
+   <h3>Resumo das obras</h3>
+   <div class="table-wrap"><table>
+    <thead><tr><th>Obra</th><th>Cliente</th><th>Limite</th><th>Despesas no período</th><th>Saldo atual</th></tr></thead>
+    <tbody>
+     ${d.filteredWorks.map(w=>`<tr>
+      <td>${escapeHTML(w.name)} ${w.status==="concluida"?"(Concluída)":""}</td>
+      <td>${escapeHTML(w.client)}</td>
+      <td>${money(w.limit)}</td>
+      <td>${money(sum(d.filteredExpenses.filter(e=>e.workId===w.id),e=>e.value))}</td>
+      <td>${money(remaining(w))}</td>
+     </tr>`).join("")||'<tr><td colspan="5" class="empty">Nenhuma obra.</td></tr>'}
+    </tbody>
+   </table></div>
+   <h3 style="margin-top:25px">Despesas no período</h3>
+   ${expenseReportTable(d.filteredExpenses)}`;
+
+ } else if(d.type==="works") {
+  title="Relatório por obras";
+  summary=`<div class="stats">
+   <div class="report-card"><p>Obras selecionadas</p><strong>${d.filteredWorks.length}</strong></div>
+   <div class="report-card"><p>Limite total</p><strong>${money(totalLimits)}</strong></div>
+   <div class="report-card"><p>Despesas no período</p><strong>${money(totalExpenses)}</strong></div>
+   <div class="report-card"><p>Saldo geral atual</p><strong>${money(sum(d.filteredWorks,w=>remaining(w)))}</strong></div>
+  </div>`;
+
+  details=d.filteredWorks.map(w=>{
+   const allSpent=spent(w.id);
+   const periodSpent=sum(d.filteredExpenses.filter(e=>e.workId===w.id),e=>e.value);
+   const pct=Number(w.limit)>0?allSpent/Number(w.limit)*100:0;
+   const workExpenses=d.filteredExpenses.filter(e=>e.workId===w.id);
+   const names=[...new Set(workExpenses.map(e=>e.supplier).filter(Boolean))];
+
+   return `<div class="panel">
+    <h3>${escapeHTML(w.name)} ${w.status==="concluida"?"(Concluída)":""}</h3>
+    <p class="muted">Cliente: ${escapeHTML(w.client)} | Início: ${formatDate(w.date)}</p>
+    <div class="grid-two" style="margin-top:15px">
+     <div class="report-card"><p>Limite financeiro</p><strong>${money(w.limit)}</strong></div>
+     <div class="report-card"><p>Total gasto acumulado</p><strong>${money(allSpent)}</strong></div>
+     <div class="report-card"><p>Despesas no período</p><strong>${money(periodSpent)}</strong></div>
+     <div class="report-card"><p>Saldo atual</p><strong>${money(remaining(w))}</strong></div>
+    </div>
+    <div class="progress"><div class="progress-fill" style="width:${Math.min(100,Math.max(0,pct))}%"></div></div>
+    <p class="muted">${pct.toFixed(1)}% do limite utilizado</p>
+    <p style="margin-top:12px"><b>Fornecedores no período:</b> ${names.map(escapeHTML).join(", ")||"Nenhum informado"}</p>
+    <h3 style="margin-top:20px">Despesas desta obra</h3>
+    ${expenseReportTable(workExpenses)}
+   </div>`;
+  }).join("")||'<p class="empty">Nenhuma obra encontrada.</p>';
+
+ } else {
+  title="Relatório por orçamentos";
+  summary=`<div class="stats">
+   <div class="report-card"><p>Orçamentos emitidos</p><strong>${d.filteredQuotes.length}</strong></div>
+   <div class="report-card"><p>Valor total</p><strong>${money(totalQuotes)}</strong></div>
+   <div class="report-card"><p>Válidos</p><strong>${valid}</strong></div>
+   <div class="report-card"><p>Vencidos</p><strong>${expired}</strong></div>
+  </div>`;
+
+  details=`<div class="table-wrap"><table>
+   <thead><tr><th>Número</th><th>Cliente</th><th>Emissão</th><th>Vencimento</th><th>Materiais</th><th>Valor</th><th>Status</th></tr></thead>
+   <tbody>${d.filteredQuotes.map(q=>{
+    const status=quoteStatus(q);
+    const items=(q.items||[]).map(i=>`${escapeHTML(i.name)} (${i.quantity} ${escapeHTML(i.unit||"")})`).join("<br>")||"Sem detalhamento";
+    return `<tr>
+         <td>${escapeHTML(q.number)}</td>
+     <td>${escapeHTML(q.client)}</td>
+     <td>${formatDate(q.date)}</td>
+     <td>${quoteDeadline(q).toLocaleDateString("pt-BR")}</td>
+     <td>${items}</td>
+     <td>${money(q.value)}</td>
+     <td><span class="status ${status.css}">${status.text}</span></td>
+    </tr>`;
+   }).join("")||'<tr><td colspan="7" class="empty">Nenhum orçamento encontrado.</td></tr>'}</tbody>
+  </table></div>`;
+ }
+
+ $("reportTitle").textContent=title;
+ $("reportSummary").innerHTML=summary;
+ $("reportDetails").innerHTML=details;
+ currentReport={title,data:d,summary,details};
+}
+
+$("refreshReport").addEventListener("click",renderReport);
+$("reportType").addEventListener("change",renderReport);
+$("reportWork").addEventListener("change",renderReport);
+$("reportStart").addEventListener("change",renderReport);
+$("reportEnd").addEventListener("change",renderReport);
+
+$("clearReportFilters").addEventListener("click",()=>{
+ $("reportStart").value="";
+ $("reportEnd").value="";
+ $("reportWork").value="";
+ $("reportType").value="general";
+ renderReport();
+});
+
+$("printReport").addEventListener("click",()=>{
+ renderReport();
+ window.print();
+});
+
+/* EXPORTAÇÃO CSV */
+$("exportReport").addEventListener("click",()=>{
+ renderReport();
+ const d=reportData();
+ let rows=[];
+ let filename="acustica-atos-relatorio";
+
+ if(d.type==="general") {
+  rows=[
+   ["RELATÓRIO GERAL"],
+   ["Período",d.start||"Desde o início",d.end||"Hoje"],
+   ["Obras",d.filteredWorks.length],
+   ["Orçamentos",d.filteredQuotes.length],
+   ["Valor dos orçamentos",sum(d.filteredQuotes,q=>q.value)],
+   ["Despesas",sum(d.filteredExpenses,e=>e.value)],
+   ["Limites das obras",sum(d.filteredWorks,w=>w.limit)],
+   [],
+   ["Obra","Cliente","Limite","Despesas no período","Saldo atual"],
+   ...d.filteredWorks.map(w=>[
+    w.name,w.client,w.limit,
+    sum(d.filteredExpenses.filter(e=>e.workId===w.id),e=>e.value),
+    remaining(w)
+   ]),
+   [],
+   ["Data","Obra","Descrição","Fornecedor","Valor"],
+   ...d.filteredExpenses.map(e=>[e.date,e.workName,e.description,e.supplier,e.value])
+  ];
+  filename+="-geral";
+
+ } else if(d.type==="works") {
+  rows=[
+   ["RELATÓRIO POR OBRAS"],
+   ["Obra","Cliente","Data início","Status","Limite","Gasto acumulado","Despesas no período","Saldo atual"],
+   ...d.filteredWorks.map(w=>[
+    w.name,w.client,w.date,w.status==="concluida"?"Concluída":"Em andamento",
+    w.limit,spent(w.id),
+    sum(d.filteredExpenses.filter(e=>e.workId===w.id),e=>e.value),
+    remaining(w)
+   ]),
+   [],
+   ["Data","Obra","Descrição","Fornecedor","Valor"],
+   ...d.filteredExpenses.map(e=>[e.date,e.workName,e.description,e.supplier,e.value])
+  ];
+  filename+="-obras";
+
+ } else {
+  rows=[
+   ["RELATÓRIO POR ORÇAMENTOS"],
+   ["Número","Cliente","Emissão","Vencimento","Valor","Status","Materiais"],
+   ...d.filteredQuotes.map(q=>[
+    q.number,q.client,q.date,quoteDeadline(q).toISOString().slice(0,10),
+    q.value,quoteStatus(q).text,
+    (q.items||[]).map(i=>`${i.name}: ${i.quantity} ${i.unit} x ${i.unitPrice}`).join(" | ")
+   ])
+  ];
+  filename+="-orcamentos";
+ }
+
+ const csv="\uFEFF"+rows.map(row=>row.map(value=>
+  '"'+String(value??"").replace(/"/g,'""')+'"'
+ ).join(";")).join("\n");
+
+ downloadFile(csv,filename+".csv","text/csv;charset=utf-8;");
+});
+
+function downloadFile(content,filename,type) {
+ const blob=new Blob([content],{type});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download=filename;
+ document.body.appendChild(link);
+ link.click();
+ link.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+/* ==========================================
+   GERENCIAMENTO DE CATEGORIAS DE MATERIAIS
+========================================== */
+
+let categories = [];
+let categoriesUnsubscribe = null;
+
+/* ESTILOS DAS CATEGORIAS */
+const categoryStyle = document.createElement("style");
+categoryStyle.textContent = `
+.category-group {
+ border:1px solid #e8e8e8;
+ border-radius:10px;
+ margin-bottom:18px;
+ overflow:hidden;
+ background:white;
+}
+.category-header {
+ background:#28231f;
+ color:white;
+ padding:15px 18px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+ flex-wrap:wrap;
+}
+.category-header h4 {
+ color:var(--orange);
+ font-size:15px;
+}
+.category-content {
+ padding:5px 15px;
+}
+.category-content table {
+ min-width:550px;
+}
+`;
+document.head.appendChild(categoryStyle);
+
+/* CRIA O PAINEL DE CATEGORIAS */
+const materialsSection = $("materials");
+const materialsHeading = materialsSection.querySelector(".page-heading");
+
+const categoryPanel = document.createElement("div");
+categoryPanel.className = "panel";
+categoryPanel.innerHTML = `
+ <h3>Gerenciar categorias</h3>
+
+ <form id="categoryForm">
+  <div class="form-grid">
+   <div class="field">
+    <label>Nome da nova categoria</label>
+    <input id="newCategoryName" required
+     placeholder="Ex: Isolamento acústico">
+   </div>
+
+   <div class="field" style="display:flex;align-items:end">
+    <button class="primary-btn" type="submit">
+     + Criar categoria
+    </button>
+   </div>
+  </div>
+ </form>
+
+ <div id="categoriesList" style="margin-top:20px">
+  <p class="empty">Carregando categorias...</p>
+ </div>
+`;
+
+materialsHeading.after(categoryPanel);
+
+/* TRANSFORMA O CAMPO DE CATEGORIA EM LISTA */
+const categoryField = $("materialCategory");
+categoryField.outerHTML = `
+ <select id="materialCategory">
+  <option value="">Sem categoria</option>
+ </select>
+`;
+
+/* NOME DAS CATEGORIAS */
+function getCategoryNames() {
+ const names = new Set();
+
+ categories.forEach(category => {
+  if(category.name && category.name.trim()) {
+   names.add(category.name.trim());
+  }
+ });
+
+ materials.forEach(material => {
+  if(material.category && material.category.trim()) {
+   names.add(material.category.trim());
+  }
+ });
+
+ return [...names].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+}
+
+/* ATUALIZA A LISTA DO CADASTRO */
+function renderCategoryOptions() {
+ const select = $("materialCategory");
+ if(!select) return;
+
+ const current = select.value;
+ const names = getCategoryNames();
+
+ select.innerHTML =
+  '<option value="">Sem categoria</option>' +
+  names.map(name =>
+   `<option value="${escapeHTML(name)}">${escapeHTML(name)}</option>`
+  ).join("");
+
+ if(names.includes(current)) {
+  select.value = current;
+ }
+}
+
+/* MOSTRA AS CATEGORIAS CADASTRADAS */
+function renderCategoryManager() {
+ const names = getCategoryNames();
+
+ $("categoriesList").innerHTML = names.length
+  ? names.map(name => {
+     const category = categories.find(c =>
+      (c.name||"").trim().toLowerCase() === name.toLowerCase()
+     );
+
+     const linked = materials.filter(m =>
+      (m.category||"").trim().toLowerCase() === name.toLowerCase()
+     ).length;
+
+     return `
+      <div style="
+       display:flex;
+       justify-content:space-between;
+       align-items:center;
+       gap:10px;
+       padding:12px;
+       border-bottom:1px solid #eee;
+       flex-wrap:wrap;
+      ">
+       <div>
+        <b>${escapeHTML(name)}</b>
+        <p class="muted">${linked} material(is)</p>
+       </div>
+
+       <div style="display:flex;gap:7px;flex-wrap:wrap">
+        ${
+         category
+          ? `
+           <button class="secondary-btn small-btn"
+            data-edit-category="${category.id}">
+            Renomear
+           </button>
+
+           <button class="danger-btn small-btn"
+            data-delete-category="${category.id}">
+            Excluir
+           </button>
+          `
+          : `
+           <button class="secondary-btn small-btn"
+            data-adopt-category="${escapeHTML(name)}">
+            Cadastrar categoria
+           </button>
+          `
+        }
+       </div>
+      </div>
+     `;
+    }).join("")
+  : '<p class="empty">Nenhuma categoria criada ainda.</p>';
+
+ document.querySelectorAll("[data-edit-category]").forEach(button => {
+  button.onclick = () => editCategory(button.dataset.editCategory);
+ });
+
+ document.querySelectorAll("[data-delete-category]").forEach(button => {
+  button.onclick = () => deleteCategory(button.dataset.deleteCategory);
+ });
+
+ document.querySelectorAll("[data-adopt-category]").forEach(button => {
+  button.onclick = () => adoptCategory(button.dataset.adoptCategory);
+ });
+}
+  /* CRIAR CATEGORIA */
+$("categoryForm").addEventListener("submit",async e => {
+ e.preventDefault();
+
+ const name = $("newCategoryName").value.trim();
+
+ if(!name) return;
+
+ const exists = getCategoryNames().some(category =>
+  category.toLowerCase() === name.toLowerCase()
+ );
+
+ if(exists) {
+  alert("Essa categoria já existe.");
+  return;
+ }
+
+ const ok = await saveRecord("materialCategories",{name});
+
+ if(ok) {
+  e.target.reset();
+ }
+});
+
+/* CADASTRAR CATEGORIA ANTIGA */
+async function adoptCategory(name) {
+ const exists = categories.some(c =>
+  (c.name||"").trim().toLowerCase() === name.toLowerCase()
+ );
+
+ if(exists) return;
+
+ await saveRecord("materialCategories",{name});
+}
+
+/* RENOMEAR CATEGORIA */
+async function editCategory(id) {
+ const category = categories.find(c => c.id === id);
+ if(!category) return;
+
+ const oldName = category.name;
+
+ const newName = prompt(
+  "Novo nome da categoria:",
+  oldName
+ );
+
+ if(newName === null) return;
+
+ const name = newName.trim();
+
+ if(!name) {
+  alert("Informe um nome válido.");
+  return;
+ }
+
+ const duplicate = getCategoryNames().some(c =>
+  c.toLowerCase() === name.toLowerCase() &&
+  c.toLowerCase() !== oldName.toLowerCase()
+ );
+
+ if(duplicate) {
+  alert("Já existe uma categoria com esse nome.");
+  return;
+ }
+
+ try {
+  const linked = materials.filter(m =>
+   (m.category||"").trim().toLowerCase() ===
+   oldName.trim().toLowerCase()
+  );
+
+  const updated = await updateRecord(
+   "materialCategories",
+   id,
+   {name}
+  );
+
+  if(!updated) return;
+
+  for(const material of linked) {
+   const ok = await updateRecord(
+    "materials",
+    material.id,
+    {category:name}
+   );
+
+   if(!ok) {
+    alert("A categoria foi renomeada, mas alguns materiais não foram atualizados. Confira o Firebase.");
+    return;
+   }
+  }
+
+  alert("Categoria renomeada com sucesso!");
+
+ } catch(error) {
+  console.error(error);
+  alert("Não foi possível renomear a categoria.");
+ }
+}
+
+/* EXCLUIR CATEGORIA */
+async function deleteCategory(id) {
+ const category = categories.find(c => c.id === id);
+ if(!category) return;
+
+ const linked = materials.filter(m =>
+  (m.category||"").trim().toLowerCase() ===
+  category.name.trim().toLowerCase()
+ );
+
+ if(linked.length) {
+  alert(
+   `Esta categoria possui ${linked.length} material(is).\n\n` +
+   "Antes de excluí-la, edite os materiais e mude a categoria ou deixe-os sem categoria."
+  );
+  return;
+ }
+
+ if(!confirm(`Excluir a categoria "${category.name}"?`)) return;
+
+ await deleteRecord("materialCategories",id);
+}
+
+/* AGRUPA OS MATERIAIS POR CATEGORIA */
+function renderMaterialsByCategory() {
+ renderCategoryOptions();
+ renderCategoryManager();
+
+ const search = ($("materialSearch").value||"").toLowerCase();
+
+ const filtered = materials.filter(m =>
+  `${m.name||""} ${m.category||""} ${m.unit||""}`
+   .toLowerCase()
+   .includes(search)
+ );
+
+ const grouped = {};
+
+ filtered.forEach(material => {
+  const category = material.category?.trim() || "Sem categoria";
+
+  if(!grouped[category]) {
+   grouped[category] = [];
+  }
+
+  grouped[category].push(material);
+ });
+
+ const categoryNames = Object.keys(grouped).sort((a,b) => {
+  if(a === "Sem categoria") return 1;
+  if(b === "Sem categoria") return -1;
+
+  return a.localeCompare(b,"pt-BR");
+ });
+
+ $("materialsTable").innerHTML = categoryNames.length
+  ? categoryNames.map(category => `
+    <tr>
+     <td colspan="5" style="padding:0;border:0">
+
+      <div class="category-group">
+
+       <div class="category-header">
+        <h4>${escapeHTML(category)}</h4>
+        <span style="font-size:12px;color:#ddd">
+         ${grouped[category].length} material(is)
+        </span>
+       </div>
+
+       <div class="category-content">
+        <table>
+         <thead>
+          <tr>
+           <th>Material</th>
+           <th>Categoria</th>
+           <th>Unidade</th>
+           <th>Preço atual</th>
+           <th>Ações</th>
+          </tr>
+         </thead>
+
+         <tbody>
+          ${grouped[category].map(m => `
+           <tr>
+            <td><b>${escapeHTML(m.name)}</b></td>
+            <td>${escapeHTML(m.category||"-")}</td>
+            <td>${escapeHTML(m.unit||"unidade")}</td>
+            <td><b>${money(m.price)}</b></td>
+            <td>
+             <button class="secondary-btn small-btn"
+              data-edit-material="${m.id}">
+              Editar
+             </button>
+
+             <button class="danger-btn small-btn"
+              data-delete-material="${m.id}">
+              Excluir
+             </button>
+            </td>
+           </tr>
+          `).join("")}
+         </tbody>
+        </table>
+       </div>
+
+      </div>
+     </td>
+    </tr>
+   `).join("")
+  : '<tr><td colspan="5" class="empty">Nenhum material encontrado.</td></tr>';
+
+ document.querySelectorAll("[data-edit-material]").forEach(button => {
+  button.onclick = () => editMaterial(button.dataset.editMaterial);
+ });
+
+ document.querySelectorAll("[data-delete-material]").forEach(button => {
+  button.onclick = () => deleteMaterial(button.dataset.deleteMaterial);
+ });
+
+}
+
+/* SINCRONIZA CATEGORIAS DA ACÚSTICA ATOS */
+function startCategoryDatabase() {
+ if(categoriesUnsubscribe) categoriesUnsubscribe();
+ categoriesUnsubscribe = onSnapshot(
+  query(collection(db,"materialCategories"),where("companyId","==","atos")),
+  snapshot => {
+   categories = snapshot.docs.map(d => ({id:d.id,...d.data()}));
+   renderMaterialsByCategory();
+  },
+  error => {
+   console.error("Erro nas categorias:",error);
+   alert("Não foi possível carregar as categorias. Confira as regras do Firestore.");
+  }
+ );
+}
+
+/* INICIALIZAÇÃO */
+renderAll();
+addQuoteLine();
+</script>
+</body>
+</html>
