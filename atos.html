@@ -1,171 +1,3 @@
-     <div class="stat-card"><p>Saldo disponível</p><h2 id="totalBalance">R$ 0,00</h2></div>
-    </div>
-    <div class="grid-two">
-     <div class="panel"><h3>Obras e saldo disponível</h3><div id="dashboardWorks" class="empty">Nenhuma obra cadastrada.</div></div>
-     <div class="panel"><h3>Últimas despesas</h3><div id="dashboardExpenses" class="empty">Nenhuma despesa lançada.</div></div>
-    </div>
-   </section>
-
-   <section class="page" id="quotes">
-    <div class="page-heading"><div><h1>Orçamentos</h1><p>Monte propostas com materiais da sua tabela de preços.</p></div></div>
-    <div class="panel">
-     <h3>Novo orçamento</h3>
-     <form id="quoteForm">
-      <div class="form-grid">
-       <div class="field"><label>Número do orçamento</label><input id="quoteNumber" required placeholder="Ex: 1025"></div>
-       <div class="field"><label>Cliente / Obra</label><input id="quoteClient" required placeholder="Nome do cliente"></div>
-       <div class="field"><label>Data de criação</label><input id="quoteDate" type="date" required></div>
-       <div class="field"><label>Validade (dias)</label><input id="quoteValidity" type="number" min="1" value="15" required></div>
-      </div>
-      <div style="margin-top:24px">
-       <h3>Materiais do orçamento</h3>
-       <div id="quoteItems"></div>
-       <button type="button" class="secondary-btn" id="addQuoteItem">+ Adicionar material</button>
-      </div>
-      <div class="field" style="margin-top:18px">
-       <label>Observações</label>
-       <input id="quoteNotes" placeholder="Informações adicionais (opcional)">
-      </div>
-      <div class="total-box">
-       <p>Total do orçamento</p>
-       <strong id="quoteGrandTotal">R$ 0,00</strong>
-      </div>
-      <div class="form-actions"><button class="primary-btn" type="submit">Cadastrar orçamento</button></div>
-     </form>
-    </div>
-    <div class="panel">
-     <h3>Lista de orçamentos</h3>
-     <div class="table-wrap"><table>
-      <thead><tr><th>Número</th><th>Cliente</th><th>Criação</th><th>Validade</th><th>Valor</th><th>Status</th></tr></thead>
-      <tbody id="quotesTable"></tbody>
-     </table></div>
-    </div>
-   </section>
-
-   <section class="page" id="works">
-    <div class="page-heading"><div><h1>Gestão de obras</h1><p>Cadastre suas obras e defina os limites financeiros.</p></div></div>
-    <div class="panel">
-     <h3>Cadastrar nova obra</h3>
-     <form id="workForm">
-      <div class="form-grid">
-       <div class="field"><label>Nome da obra</label><input id="workName" required placeholder="Ex: Obra do Renato"></div>
-       <div class="field"><label>Cliente</label><input id="workClient" required placeholder="Nome do cliente"></div>
-       <div class="field"><label>Limite financeiro (R$)</label><input id="workLimit" type="number" min="0.01" step="0.01" required></div>
-       <div class="field"><label>Data de início</label><input id="workDate" type="date" required></div>
-      </div>
-      <div class="form-actions"><button class="primary-btn">Cadastrar obra</button></div>
-     </form>
-    </div>
-    <div class="panel"><h3>Obras cadastradas</h3><div id="worksList" class="empty">Nenhuma obra cadastrada.</div></div>
-   </section>
-
-   <section class="page" id="materials">
-    <div class="page-heading"><div><h1>Tabela de preços</h1><p>Cadastre e atualize os preços dos materiais da empresa.</p></div></div>
-    <div class="panel">
-     <h3>Cadastrar material</h3>
-     <form id="materialForm">
-      <div class="form-grid">
-       <div class="field"><label>Nome do material</label><input id="materialName" required placeholder="Ex: Lã de vidro"></div>
-       <div class="field"><label>Categoria</label><input id="materialCategory" placeholder="Ex: Isolamento acústico"></div>
-       <div class="field"><label>Unidade de medida</label>
-        <select id="materialUnit" required>
-         <option value="unidade">Unidade</option><option value="m²">m²</option><option value="m">Metro</option><option value="m³">m³</option><option value="placa">Placa</option><option value="barra">Barra</option><option value="rolo">Rolo</option><option value="kg">Kg</option><option value="litro">Litro</option><option value="caixa">Caixa</option><option value="pacote">Pacote</option><option value="par">Par</option>
-        </select>
-       </div>
-       <div class="field"><label>Preço unitário (R$)</label><input id="materialPrice" type="number" min="0" step="0.01" required placeholder="0,00"></div>
-      </div>
-      <div class="form-actions"><button class="primary-btn">Cadastrar material</button></div>
-     </form>
-    </div>
-    <div class="panel">
-     <div class="page-heading" style="margin-bottom:15px">
-      <h3 style="margin:0">Materiais cadastrados</h3>
-      <div class="field"><input id="materialSearch" placeholder="Pesquisar material..."></div>
-     </div>
-     <div class="table-wrap"><table>
-      <thead><tr><th>Material</th><th>Categoria</th><th>Unidade</th><th>Preço atual</th><th>Ações</th></tr></thead>
-      <tbody id="materialsTable"></tbody>
-     </table></div>
-    </div>
-   </section>
-
-   <section class="page" id="finance">
-    <div class="page-heading"><div><h1>Controle financeiro</h1><p>Acompanhe os limites e os saldos das obras.</p></div></div>
-    <div class="panel"><h3>Distribuição dos limites financeiros</h3><div id="financeList" class="empty">Cadastre uma obra para começar.</div></div>
-   </section>
-
-   <section class="page" id="expenses">
-    <div class="page-heading"><div><h1>Extrato de despesas</h1><p>Registre todas as compras e pagamentos das obras.</p></div></div>
-    <div class="panel">
-     <h3>Lançar nova despesa</h3>
-     <form id="expenseForm">
-      <div class="form-grid">
-       <div class="field"><label>Obra</label><select id="expenseWork" required><option value="">Selecione uma obra</option></select></div>
-       <div class="field"><label>Descrição da compra</label><input id="expenseDescription" required placeholder="Ex: Compra de materiais"></div>
-       <div class="field"><label>Fornecedor</label><input id="expenseSupplier" placeholder="Nome do fornecedor"></div>
-       <div class="field"><label>Data da compra</label><input id="expenseDate" type="date" required></div>
-       <div class="field"><label>Valor (R$)</label><input id="expenseValue" type="number" min="0.01" step="0.01" required></div>
-      </div>
-      <div class="form-actions"><button class="primary-btn">Registrar despesa</button></div>
-     </form>
-    </div>
-    <div class="panel"><h3>Histórico de despesas</h3><div class="table-wrap"><table>
-     <thead><tr><th>Data</th><th>Obra</th><th>Descrição</th><th>Fornecedor</th><th>Valor</th></tr></thead>
-     <tbody id="expensesTable"></tbody>
-    </table></div></div>
-   </section>
-
-   <section class="page" id="suppliers">
-    <div class="page-heading"><div><h1>Fornecedores</h1><p>Cadastro e organização dos seus fornecedores.</p></div></div>
-    <div class="panel">
-     <h3>Novo fornecedor</h3>
-     <form id="supplierForm">
-      <div class="form-grid">
-       <div class="field"><label>Nome do fornecedor</label><input id="supplierName" required></div>
-       <div class="field"><label>Telefone / WhatsApp</label><input id="supplierPhone"></div>
-       <div class="field"><label>E-mail</label><input id="supplierEmail" type="email"></div>
-      </div>
-      <div class="form-actions"><button class="primary-btn">Cadastrar fornecedor</button></div>
-     </form>
-    </div>
-    <div class="panel"><h3>Fornecedores cadastrados</h3><div id="suppliersList" class="empty">Nenhum fornecedor cadastrado.</div></div>
-   </section>
-
-   <section class="page" id="reports">
-    <div class="page-heading"><div><h1>Relatórios</h1><p>Relatórios financeiros e comerciais da Acústica Atos.</p></div></div>
-    <div class="panel no-print">
-     <h3>Filtros do relatório</h3>
-     <div class="filters">
-      <div class="field"><label>Data inicial</label><input id="reportStart" type="date"></div>
-      <div class="field"><label>Data final</label><input id="reportEnd" type="date"></div>
-      <div class="field"><label>Obra</label><select id="reportWork"><option value="">Todas as obras</option></select></div>
-      <div class="field"><label>Tipo de relatório</label>
-       <select id="reportType">
-        <option value="general">Relatório geral</option>
-        <option value="works">Relatório por obras</option>
-        <option value="quotes">Relatório por orçamentos</option>
-       </select>
-      </div>
-     </div>
-     <div class="form-actions">
-      <button class="secondary-btn" id="clearReportFilters">Limpar filtros</button>
-      <button class="primary-btn" id="refreshReport">Gerar relatório</button>
-      <button class="primary-btn" id="exportReport">Exportar Excel / CSV</button>
-      <button class="secondary-btn" id="printReport">Salvar PDF / Imprimir</button>
-     </div>
-    </div>
-    <div class="panel" id="reportOutput">
-     <h3 id="reportTitle">Relatório geral</h3>
-     <p class="muted" id="reportPeriod"></p>
-     <div id="reportSummary" style="margin-top:18px"></div>
-     <div id="reportDetails" style="margin-top:22px"></div>
-    </div>
-   </section>
-
-  </div>
- </main>
-</div>
-```html
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -346,7 +178,7 @@ td{padding:13px;border-bottom:1px solid #eee;vertical-align:middle}
      <div class="stat-card"><p>Obras cadastradas</p><h2 id="totalWorks">0</h2></div>
      <div class="stat-card"><p>Orçamentos vencidos</p><h2 id="expiredQuotes">0</h2></div>
      <div class="stat-card"><p>Total de despesas</p><h2 id="totalExpenses">R$ 0,00</h2></div>
-          <div class="stat-card"><p>Saldo disponível</p><h2 id="totalBalance">R$ 0,00</h2></div>
+     <div class="stat-card"><p>Saldo disponível</p><h2 id="totalBalance">R$ 0,00</h2></div>
     </div>
     <div class="grid-two">
      <div class="panel"><h3>Obras e saldo disponível</h3><div id="dashboardWorks" class="empty">Nenhuma obra cadastrada.</div></div>
@@ -524,7 +356,8 @@ import {
  getFirestore, collection, addDoc, onSnapshot, serverTimestamp,
  updateDoc, deleteDoc, doc, getDocs, getDoc, query, where
 } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
-  /* FIREBASE */
+
+/* FIREBASE */
 const firebaseConfig = {
  apiKey: "AIzaSyCkxHfYzda0YMtbQDebKQVZ-QFtJENxz1w",
  authDomain: "acustica-atos.firebaseapp.com",
@@ -780,7 +613,8 @@ async function deleteMaterial(id) {
  if(!m||!confirm(`Excluir "${m.name}" da tabela de preços? Os orçamentos antigos manterão os preços registrados.`))return;
  await deleteRecord("materials",id);
 }
-  /* ORÇAMENTOS */
+
+/* ORÇAMENTOS */
 function addQuoteLine(item=null) {
  const line=document.createElement("div");
  line.className="material-line";
@@ -1092,33 +926,6 @@ function renderDashboard() {
    </div>`
   ).join(""):"Nenhuma despesa lançada.";
 }
-   $("totalWorks").textContent=works.length;
- $("expiredQuotes").textContent=expired;
- $("totalExpenses").textContent=money(totalSpent);
- $("totalBalance").textContent=money(balance);
-
- const alerts=quotes.filter(q=>quoteStatus(q).css!=="valid");
- $("alerts").innerHTML=alerts.length
-  ?`<div class="alert">Você possui ${alerts.length} orçamento(s) vencido(s) ou próximo(s) do vencimento.</div>`:"";
-
- $("dashboardWorks").innerHTML=works.length?works.map(w=>{
-  const pct=Number(w.limit)>0?spent(w.id)/Number(w.limit)*100:0;
-  return `<div style="margin-bottom:18px">
-   <b>${escapeHTML(w.name)}</b>
-   <p class="small-text">${money(remaining(w))} disponíveis de ${money(w.limit)}</p>
-   <div class="progress"><div class="progress-fill" style="width:${Math.max(0,Math.min(100,100-pct))}%"></div></div>
-  </div>`;
- }).join(""):"Nenhuma obra cadastrada.";
-
- $("dashboardExpenses").innerHTML=expenses.length
-  ?[...expenses].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,5).map(e=>
-   `<div style="padding:10px 0;border-bottom:1px solid #eee">
-    <b>${escapeHTML(e.description)}</b>
-    <p class="small-text">${escapeHTML(e.workName||"")}</p>
-    <strong class="red">${money(e.value)}</strong>
-   </div>`
-  ).join(""):"Nenhuma despesa lançada.";
-}
 
 function renderWorks() {
  $("worksList").innerHTML=works.length?works.map(w=>{
@@ -1391,7 +1198,7 @@ function renderReport() {
     const status=quoteStatus(q);
     const items=(q.items||[]).map(i=>`${escapeHTML(i.name)} (${i.quantity} ${escapeHTML(i.unit||"")})`).join("<br>")||"Sem detalhamento";
     return `<tr>
-         <td>${escapeHTML(q.number)}</td>
+     <td>${escapeHTML(q.number)}</td>
      <td>${escapeHTML(q.client)}</td>
      <td>${formatDate(q.date)}</td>
      <td>${quoteDeadline(q).toLocaleDateString("pt-BR")}</td>
@@ -1691,7 +1498,8 @@ function renderCategoryManager() {
   button.onclick = () => adoptCategory(button.dataset.adoptCategory);
  });
 }
-  /* CRIAR CATEGORIA */
+
+/* CRIAR CATEGORIA */
 $("categoryForm").addEventListener("submit",async e => {
  e.preventDefault();
 
