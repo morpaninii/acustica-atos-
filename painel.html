@@ -1,1 +1,31 @@
-
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#171717"><title>Painel | Gestão Empresarial</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f4f4f4;color:#222;font-family:Arial,sans-serif}header{background:#171717;color:#fff;padding:22px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}header h1{font-size:20px;color:#f07824;margin:0}header span{font-size:13px;color:#ccc}button{border:0;border-radius:7px;padding:10px 15px;cursor:pointer;font-weight:bold}.logout{background:#333;color:#fff}main{max-width:1050px;margin:45px auto;padding:0 20px}h2{margin-bottom:8px}.intro{color:#777;margin-bottom:28px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}.card{background:#fff;padding:26px;border-radius:12px;border:1px solid #e8e8e8;box-shadow:0 5px 18px #00000008}.card h3{margin:0 0 10px}.card p{color:#777;font-size:13px;line-height:1.5;min-height:40px}.atos h3{color:#e87522}.harmony h3{color:#b58a00}.open{width:100%;margin-top:12px;background:#171717;color:#fff}.harmony .open{background:#eac12b;color:#171717}#status{padding:40px;text-align:center}.hidden{display:none!important}</style></head>
+<body><div id="status">Verificando suas permissões...</div><div id="content" class="hidden"><header><div><h1>GESTÃO EMPRESARIAL</h1><span>Painel central</span></div><div><span id="userEmail"></span> <button class="logout" id="logoutBtn">Sair</button></div></header>
+<main><h2>Bem-vindo(a)!</h2><p class="intro">Escolha a empresa que deseja acessar.</p><section class="cards"><article class="card atos hidden" id="atosCard"><h3>Acústica Atos</h3><p>Gestão de orçamentos, obras, materiais, compras e financeiro.</p><button class="open" onclick="location.href='./atos.html'">Acessar Acústica Atos</button></article>
+<article class="card harmony hidden" id="harmonyCard"><h3>Harmony Soluções</h3><p>Gestão independente de orçamentos, obras, materiais, compras e financeiro.</p><button class="open" onclick="location.href='./harmony.html'">Acessar Harmony Soluções</button></article></section></main></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+const firebaseConfig = {
+ apiKey: "AIzaSyCkxHfYzda0YMtbQDebKQVZ-QFtJENxz1w",
+ authDomain: "acustica-atos.firebaseapp.com",
+ projectId: "acustica-atos",
+ storageBucket: "acustica-atos.firebasestorage.app",
+ messagingSenderId: "216591364169",
+ appId: "1:216591364169:web:99ac5b01371d605d1b4f98",
+ measurementId: "G-X9BDPNTW6N"
+};
+const app=initializeApp(firebaseConfig);const auth=getAuth(app);const db=getFirestore(app);const status=document.getElementById('status');
+document.getElementById('logoutBtn').addEventListener('click',async()=>{await signOut(auth);window.location.href='./index.html';});
+onAuthStateChanged(auth,async user=>{if(!user){window.location.replace('./index.html');return;}
+try{const snap=await getDoc(doc(db,'users',user.uid));if(!snap.exists()){status.textContent='Seu usuário ainda não possui permissões cadastradas. Fale com o administrador.';return;}
+const p=snap.data();if(p.active!==true||!Array.isArray(p.companies)){status.textContent='Seu acesso está desativado ou sem permissões.';return;}
+const canAtos=p.companies.includes('atos'),canHarmony=p.companies.includes('harmony');
+document.getElementById('atosCard').classList.toggle('hidden',!canAtos);document.getElementById('harmonyCard').classList.toggle('hidden',!canHarmony);
+document.getElementById('userEmail').textContent=user.email||'Usuário';if(!canAtos&&!canHarmony){status.textContent='Você não possui acesso a nenhuma empresa. Fale com o administrador.';return;}
+status.classList.add('hidden');document.getElementById('content').classList.remove('hidden');
+}catch(error){console.error('ERRO AO VERIFICAR PERMISSÕES:',error);status.textContent='Não foi possível verificar suas permissões. Confira as regras do Firestore.';}
+});
+</script></body></html>
